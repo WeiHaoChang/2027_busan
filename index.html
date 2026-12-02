@@ -6,6 +6,8 @@
   <meta name="theme-color" content="#f5f2eb">
   <meta name="description" content="釜山 6 天 5 夜自由行示範行程：海景、巷弄、美食與交通安排。">
   <title>釜山慢慢走｜6 天 5 夜自由行</title>
+  <link href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" rel="stylesheet" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
   <style>
     :root {
       color-scheme: light;
@@ -34,7 +36,7 @@
     a { color: inherit; }
 
     .page-shell {
-      width: min(1120px, calc(100% - 48px));
+      width: min(1440px, calc(100% - 48px));
       margin: 0 auto;
     }
 
@@ -250,6 +252,46 @@
       margin-bottom: 18px;
     }
 
+    .itinerary-layout {
+      display: block;
+    }
+
+    .main-tabs {
+      display: flex;
+      gap: 8px;
+      margin: 0 0 28px;
+      padding-bottom: 14px;
+      overflow-x: auto;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .main-tab {
+      flex: 0 0 auto;
+      min-height: 44px;
+      padding: 0 20px;
+      border: 1px solid var(--line);
+      border-radius: 99px;
+      background: var(--white);
+      color: var(--ink);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: .2s ease;
+    }
+
+    .main-tab:hover { border-color: var(--teal); color: var(--teal); }
+    .main-tab[aria-selected="true"] { border-color: var(--ink); background: var(--ink); color: white; }
+
+    .view[hidden] { display: none; }
+    .view { margin-bottom: 56px; }
+    .view.planning { margin-top: 0; }
+
+    .info-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 28px; }
+    .info-list .hotel-row:first-child { border-top: 0; }
+    .info-card { max-width: 860px; }
+    .info-card h3 { font-size: 22px; }
+
     .day-tab {
       min-height: 74px;
       padding: 11px;
@@ -258,6 +300,7 @@
       background: transparent;
       color: var(--muted);
       font: inherit;
+      text-align: center;
       cursor: pointer;
       transition: .2s ease;
     }
@@ -270,7 +313,7 @@
 
     .itinerary-card {
       display: grid;
-      grid-template-columns: 1fr 1.1fr;
+      grid-template-columns: 260px minmax(0, 1fr);
       min-height: 410px;
       overflow: hidden;
       border: 1px solid var(--line);
@@ -280,13 +323,38 @@
     }
 
     .day-art {
+      background-size: cover;
+      background-position: center;
+    }
+
+    .day-art.has-photos {
+      background:
+        linear-gradient(180deg, rgba(15, 45, 48, .08), rgba(15, 45, 48, .52)),
+        url("images/gyeongju-cheomseongdae.jpg") center/cover;
+    }
+
+    .day-art-photo {
+      display: none;
+    }
+
+    .day-art.has-photos .day-art-photo {
+      display: block;
+      width: 42%;
+      margin: 0 0 0 auto;
+      border: 4px solid rgba(255, 255, 255, .78);
+      border-radius: 10px;
+      box-shadow: 0 12px 28px rgba(20, 50, 52, .22);
+      transform: rotate(3deg);
+    }
+
+    .day-art {
       position: relative;
       display: flex;
       min-height: 350px;
       flex-direction: column;
       justify-content: space-between;
       overflow: hidden;
-      padding: 28px;
+      padding: 24px;
       background: linear-gradient(155deg, #8cc8c2, #f2c9a4 58%, #e99475);
       color: white;
       isolation: isolate;
@@ -329,8 +397,31 @@
       letter-spacing: .1em;
     }
 
-    .art-title { max-width: 260px; font-size: 29px; font-weight: 800; line-height: 1.25; }
+    .art-title { max-width: 210px; font-size: 25px; font-weight: 800; line-height: 1.25; }
     .art-title small { display: block; margin-top: 8px; font-size: 12px; font-weight: 500; letter-spacing: .08em; }
+
+    .day-summary {
+      position: relative;
+      z-index: 1;
+      padding: 13px;
+      border: 1px solid rgba(255, 255, 255, .42);
+      border-radius: 12px;
+      background: rgba(23, 45, 53, .48);
+      backdrop-filter: blur(8px);
+      font-size: 11px;
+    }
+
+    .day-summary strong {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 12px;
+    }
+
+    .day-summary span {
+      display: block;
+      color: rgba(255, 255, 255, .82);
+      line-height: 1.5;
+    }
 
     .day-content { padding: 30px clamp(22px, 4vw, 42px); }
     .day-heading { display: flex; align-items: start; justify-content: space-between; gap: 12px; }
@@ -343,7 +434,7 @@
       position: absolute;
       top: 8px;
       bottom: 12px;
-      left: 47px;
+      left: 83px;
       width: 1px;
       background: var(--line);
       content: "";
@@ -352,7 +443,7 @@
     .schedule li {
       position: relative;
       display: grid;
-      grid-template-columns: 48px 1fr;
+      grid-template-columns: 84px 1fr;
       gap: 16px;
       padding-bottom: 17px;
     }
@@ -360,7 +451,7 @@
     .schedule li::before {
       position: absolute;
       top: 6px;
-      left: 44px;
+      left: 80px;
       width: 7px;
       height: 7px;
       border: 2px solid var(--white);
@@ -373,6 +464,71 @@
     .schedule time { color: var(--muted); font-size: 11px; font-weight: 700; }
     .schedule strong { display: block; font-size: 13px; }
     .schedule p { margin: 3px 0 0; color: var(--muted); font-size: 11px; }
+
+    .expand-btn {
+      display: inline-grid;
+      width: 20px;
+      height: 20px;
+      margin-left: 8px;
+      place-items: center;
+      padding: 0;
+      border: 1px solid var(--teal);
+      border-radius: 50%;
+      background: transparent;
+      color: var(--teal);
+      font-size: 13px;
+      line-height: 1;
+      vertical-align: middle;
+      cursor: pointer;
+    }
+
+    .expand-btn:hover,
+    .expand-btn[aria-expanded="true"] { background: var(--teal); color: white; }
+
+    .sub-schedule { margin: 10px 0 0; padding: 4px 0 0 12px; border-left: 2px solid var(--coral); list-style: none; }
+    .sub-schedule[hidden] { display: none; }
+    .sub-schedule li { display: grid; grid-template-columns: 78px 1fr; gap: 10px; padding: 7px 0; }
+    .sub-schedule li::before { display: none; }
+    .sub-schedule time { color: var(--coral); }
+    .sub-schedule strong { font-size: 12px; }
+
+    .sub-route-map {
+      margin: 10px 0 4px;
+    }
+
+    .sub-route-map[hidden] {
+      display: none;
+    }
+
+    .sub-route-map h5 {
+      margin: 0 0 7px;
+      color: var(--ink);
+      font-size: 12px;
+    }
+
+    .sub-route-map-canvas {
+      height: 260px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+
+    .sub-route-map p {
+      margin: 7px 0 0;
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .route-map { margin: 0 0 16px; }
+    .route-map h4 { margin: 0 0 8px; font-size: 14px; }
+    #route-map-fallback { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 14px; font-family: inherit; }
+    .route-map-canvas { height: 340px; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; }
+    .route-map-canvas[hidden] { display: none; }
+    .map-pin { display: grid; min-width: 26px; height: 26px; place-items: center; padding: 0 4px; border: 2px solid white; border-radius: 99px; background: var(--teal); color: white; font-size: 11px; font-weight: 800; box-shadow: 0 2px 8px rgba(0, 0, 0, .3); cursor: pointer; }
+    .route-legend { display: flex; flex-wrap: wrap; gap: 6px 12px; margin: 10px 0 0; padding: 0; color: var(--muted); font-size: 11px; list-style: none; }
+    .route-legend b { display: inline-grid; width: 18px; height: 18px; margin-right: 4px; place-items: center; border-radius: 50%; background: var(--teal); color: white; font-size: 10px; }
+    .route-map p { margin: 8px 0 0; color: var(--muted); font-size: 11px; }
+    .route-map a { color: var(--teal); }
 
     .transport {
       margin: 0 0 16px;
@@ -457,6 +613,15 @@
 
     .footer a { color: var(--teal); text-decoration: none; }
 
+    @media (max-width: 980px) {
+      .day-tabs {
+        grid-template-columns: repeat(6, minmax(92px, 1fr));
+        overflow-x: auto;
+        padding-bottom: 4px;
+      }
+      .day-tab { border-radius: 12px; text-align: center; }
+    }
+
     @media (max-width: 760px) {
       .page-shell { width: min(100% - 32px, 560px); }
       .hero { min-height: 500px; align-items: start; padding: 45px 26px; }
@@ -469,7 +634,13 @@
       .fact:nth-child(2) { border-right: 0; }
       .fact:nth-child(3) { padding-left: 4px; }
       .section-heading { align-items: start; flex-direction: column; gap: 10px; }
-      .day-tabs { grid-template-columns: repeat(3, 1fr); }
+      .day-tabs {
+        grid-template-columns: repeat(6, minmax(92px, 1fr));
+        overflow-x: auto;
+        padding-bottom: 4px;
+      }
+      .day-tab { min-height: 62px; border-radius: 12px; text-align: center; }
+      .info-list { grid-template-columns: 1fr; }
       .day-tab { min-height: 62px; }
       .itinerary-card { grid-template-columns: 1fr; }
       .day-art { min-height: 210px; padding: 20px; }
@@ -499,7 +670,7 @@
         <p class="eyebrow">A LITTLE SEA, A LOT OF JOY</p>
         <h1 id="hero-title">釜山，<br>慢慢走。<span>6 天 5 夜・海岸散步提案</span></h1>
         <p class="hero-description">從海雲台的晨光，到南浦洞巷弄裡的熱鬧。留一點空白，讓海風帶你遇見釜山。</p>
-        <a class="hero-link" href="#itinerary">打開行程 <span aria-hidden="true">↓</span></a>
+        <a class="hero-link" href="#view-itinerary">打開行程 <span aria-hidden="true">↓</span></a>
       </div>
       <div class="hero-stamp" aria-label="六天五夜"><strong>6D</strong><span>5 NIGHTS</span></div>
     </section>
@@ -511,7 +682,16 @@
       <div class="fact"><div class="fact-label">旅行節奏</div><div class="fact-value">海景 × 美食 × 散步</div></div>
     </section>
 
-    <section id="itinerary" aria-labelledby="itinerary-title">
+    <div class="main-tabs" role="tablist" aria-label="內容分頁">
+      <button class="main-tab" id="main-tab-itinerary" role="tab" aria-selected="true" aria-controls="view-itinerary" data-view="itinerary">每日行程</button>
+      <button class="main-tab" id="main-tab-checklist" role="tab" aria-selected="false" aria-controls="view-checklist" tabindex="-1" data-view="checklist">Check List</button>
+      <button class="main-tab" id="main-tab-entry" role="tab" aria-selected="false" aria-controls="view-entry" tabindex="-1" data-view="entry">入境須知</button>
+      <button class="main-tab" id="main-tab-tax" role="tab" aria-selected="false" aria-controls="view-tax" tabindex="-1" data-view="tax">退稅須知</button>
+      <button class="main-tab" id="main-tab-transport" role="tab" aria-selected="false" aria-controls="view-transport" tabindex="-1" data-view="transport">交通工具</button>
+      <button class="main-tab" id="main-tab-stay" role="tab" aria-selected="false" aria-controls="view-stay" tabindex="-1" data-view="stay">住宿與預算</button>
+    </div>
+
+    <section class="view" id="view-itinerary" role="tabpanel" aria-labelledby="main-tab-itinerary">
       <div class="section-heading">
         <div>
           <p class="section-kicker">THE SIX-DAY JOURNEY</p>
@@ -520,51 +700,71 @@
         <p class="section-intro">點選日期切換行程。第一至四天依目前安排規劃，部分細節待確認；第五、六天仍為示範。</p>
       </div>
 
-      <div class="day-tabs" role="tablist" aria-label="選擇旅行日">
-        <button class="day-tab" id="tab-1" role="tab" aria-selected="true" aria-controls="day-panel" tabindex="0" data-day="1"><strong>DAY 01</strong><span>抵達・甘川・南浦</span></button>
-        <button class="day-tab" id="tab-2" role="tab" aria-selected="false" aria-controls="day-panel" tabindex="-1" data-day="2"><strong>DAY 02</strong><span>影島・廣安里</span></button>
-        <button class="day-tab" id="tab-3" role="tab" aria-selected="false" aria-controls="day-panel" tabindex="-1" data-day="3"><strong>DAY 03</strong><span>慶州一日遊</span></button>
-        <button class="day-tab" id="tab-4" role="tab" aria-selected="false" aria-controls="day-panel" tabindex="-1" data-day="4"><strong>DAY 04</strong><span>斜坡滑車・購物</span></button>
-        <button class="day-tab" id="tab-5" role="tab" aria-selected="false" aria-controls="day-panel" tabindex="-1" data-day="5"><strong>DAY 05</strong><span>機張・廣安里</span></button>
-        <button class="day-tab" id="tab-6" role="tab" aria-selected="false" aria-controls="day-panel" tabindex="-1" data-day="6"><strong>DAY 06</strong><span>早午餐・返程</span></button>
-      </div>
+      <div class="itinerary-layout">
+        <div class="day-tabs" role="tablist" aria-label="選擇旅行日">
+          <button class="day-tab" id="tab-1" role="tab" aria-selected="true" aria-controls="day-panel" tabindex="0" data-day="1"><strong>DAY 01</strong><span>2027-01-29（五）</span></button>
+          <button class="day-tab" id="tab-2" role="tab" aria-selected="false" aria-controls="day-panel" tabindex="-1" data-day="2"><strong>DAY 02</strong><span>2027-01-30（六）</span></button>
+          <button class="day-tab" id="tab-3" role="tab" aria-selected="false" aria-controls="day-panel" tabindex="-1" data-day="3"><strong>DAY 03</strong><span>2027-01-31（日）</span></button>
+          <button class="day-tab" id="tab-4" role="tab" aria-selected="false" aria-controls="day-panel" tabindex="-1" data-day="4"><strong>DAY 04</strong><span>2027-02-01（一）</span></button>
+          <button class="day-tab" id="tab-5" role="tab" aria-selected="false" aria-controls="day-panel" tabindex="-1" data-day="5"><strong>DAY 05</strong><span>2027-02-02（二）</span></button>
+          <button class="day-tab" id="tab-6" role="tab" aria-selected="false" aria-controls="day-panel" tabindex="-1" data-day="6"><strong>DAY 06</strong><span>2027-02-03（三）</span></button>
+        </div>
 
-      <article class="itinerary-card" id="day-panel" role="tabpanel" aria-labelledby="tab-1" tabindex="0">
-        <div class="day-art" aria-hidden="true">
-          <span class="art-label">DAY 01 · ARRIVAL</span>
-          <div class="art-title">先把步調<br>放慢一點<small>ARRIVE & SETTLE IN</small></div>
-        </div>
-        <div class="day-content">
-          <div class="day-heading">
-            <div><span class="day-number">DAY 01 / 06</span><h3>抵達釜山・甘川與南浦</h3></div>
-          </div>
-          <p class="day-theme">2027 年 1 月 29 日｜先寄放行李，再到甘川文化村與南浦洞散步。</p>
-          <ol class="schedule">
-            <li><time>08:00</time><div><strong>台中機場起飛</strong><p>出發前往釜山；起飛時間為台灣當地時間。</p></div></li>
-            <li><time>11:15</time><div><strong>抵達釜山金海國際機場</strong><p>抵達時間為韓國當地時間；預留入境及領取行李時間。</p></div></li>
-            <li><time>中午</time><div><strong>前往飯店寄放行李・午餐</strong><p>先到東橫 INN 釜山中央站寄放行李；機場交通方案見下方，午餐地點待決定。</p></div></li>
-            <li><time>下午</time><div><strong>甘川文化村・小王子地標</strong><p>逛文化村、看小王子地標，再找間咖啡廳休息；咖啡廳待決定。</p></div></li>
-            <li><time>晚上</time><div><strong>南浦洞・光復路・BIFF 廣場</strong><p>回市區逛街散步，晚餐安排待決定。</p></div></li>
-            <li><time>晚上</time><div><strong>返回飯店入住</strong><p>入住東橫 INN 釜山中央站。</p></div></li>
-          </ol>
-          <section class="transport" aria-label="機場到飯店交通方案">
-            <h4>機場 → 東橫 INN 釜山中央站</h4>
-            <p><strong>大眾運輸參考</strong>｜轉乘兩次，車程約 50 分鐘；另預留等車、轉乘與步行時間。</p>
-            <ol>
-              <li>從機場站搭釜山金海輕軌，往沙上方向至<strong>沙上站（사상）</strong>。</li>
-              <li>轉釜山地鐵 2 號線，往萇山方向至<strong>西面站（서면）</strong>。</li>
-              <li>轉 1 號線，往多大浦海水浴場方向至<strong>中央站（중앙）</strong>；由 17 號出口步行約 5 分鐘至飯店。</li>
-            </ol>
-            <p><strong>計程車備選</strong>｜可直接前往飯店；飯店官網所列車程約 30 分鐘，實際時間依路況而定。</p>
-            <p>飯店地址：125, Jungang-daero, Jung-gu, Busan。<a href="https://www.toyoko-inn.co.kr/view/viewLink.do?page=jungangstation/homepage/CHN2/company/location" target="_blank" rel="noreferrer">飯店官方交通資訊 ↗</a></p>
-            <p>方案尚未決定；班次、票價及飯店寄放行李安排請出發前確認。</p>
-          </section>
-          <div class="tip"><strong>小提醒</strong>　交通方式及飯店寄放行李與入住時間待確認；甘川文化村坡道與階梯較多，建議穿好走的鞋。</div>
-        </div>
-      </article>
+        <article class="itinerary-card" id="day-panel" role="tabpanel" aria-labelledby="tab-1" tabindex="0">
+        </article>
+      </div>
     </section>
 
-    <section class="planning" aria-label="住宿與預算建議">
+    <section class="view" id="view-checklist" role="tabpanel" aria-labelledby="main-tab-checklist" hidden>
+      <div class="plan-card info-card">
+        <p class="section-kicker">BEFORE YOU GO</p>
+        <h3>Check List</h3>
+        <div class="info-list">
+          <div class="hotel-row"><div><strong>證件與票券</strong><span>護照、機票、飯店訂房、旅行票券</span></div></div>
+          <div class="hotel-row"><div><strong>通訊與支付</strong><span>國際漫遊或 SIM、信用卡、少量韓幣現金</span></div></div>
+          <div class="hotel-row"><div><strong>衣物與藥品</strong><span>冬季保暖、防滑鞋、常備藥、行動電源</span></div></div>
+          <div class="hotel-row"><div><strong>電子用品</strong><span>手機、充電線、行動電源（隨身攜帶）、轉接頭</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-entry" role="tabpanel" aria-labelledby="main-tab-entry" hidden>
+      <div class="plan-card info-card">
+        <p class="section-kicker">KOREA ENTRY</p>
+        <h3>入境須知</h3>
+        <div class="info-list">
+          <div class="hotel-row"><div><strong>電子入境卡</strong><span>出發前依韓國官方規定提交</span></div></div>
+          <div class="hotel-row"><div><strong>證件有效期</strong><span>確認護照效期與入境期限</span></div></div>
+          <div class="hotel-row"><div><strong>入境申報物品</strong><span>出發前查詢現金、菸酒與禁止攜帶品規定</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-tax" role="tabpanel" aria-labelledby="main-tab-tax" hidden>
+      <div class="plan-card info-card">
+        <p class="section-kicker">SHOPPING SMART</p>
+        <h3>退稅須知</h3>
+        <div class="info-list">
+          <div class="hotel-row"><div><strong>機場退稅</strong><span>確認購物門店是否參與退稅並保留收據</span></div></div>
+          <div class="hotel-row"><div><strong>高價商品</strong><span>部分商品出境時可能需要查驗</span></div></div>
+          <div class="hotel-row"><div><strong>申請方式</strong><span>依門市提供的現場退稅或自助退稅程序辦理</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-transport" role="tabpanel" aria-labelledby="main-tab-transport" hidden>
+      <div class="plan-card info-card">
+        <p class="section-kicker">GETTING AROUND</p>
+        <h3>交通工具</h3>
+        <div class="info-list">
+          <div class="hotel-row"><div><strong>地鐵與輕軌</strong><span>城市移動主要方式，可準備交通卡</span></div></div>
+          <div class="hotel-row"><div><strong>公車與計程車</strong><span>機張或山區景點可搭配使用</span></div></div>
+          <div class="hotel-row"><div><strong>KTX</strong><span>若前往慶州，可查詢釜山站至慶州站班次</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view planning" id="view-stay" role="tabpanel" aria-labelledby="main-tab-stay" aria-label="住宿與預算建議" hidden>
       <div class="plan-card">
         <p class="section-kicker">STAY SOMEWHERE CENTRAL</p>
         <h3>住宿安排</h3>
@@ -591,9 +791,9 @@
   <script>
     const days = [
       {
-        title: "抵達釜山・甘川與南浦", theme: "2027 年 1 月 29 日｜先寄放行李，再到甘川文化村與南浦洞散步。",
-        label: "DAY 01 · ARRIVAL", art: "先把步調<br>放慢一點", en: "ARRIVE & SETTLE IN", tip: "交通方式及飯店寄放行李與入住時間待確認；甘川文化村坡道與階梯較多，建議穿好走的鞋。",
-        items: [["08:00", "台中機場起飛", "出發前往釜山；起飛時間為台灣當地時間。"], ["11:15", "抵達釜山金海國際機場", "抵達時間為韓國當地時間；預留入境及領取行李時間。"], ["中午", "前往飯店寄放行李・午餐", "先到東橫 INN 釜山中央站寄放行李；機場交通方案見下方，午餐地點待決定。"], ["下午", "甘川文化村・小王子地標", "逛文化村、看小王子地標，再找間咖啡廳休息；咖啡廳待決定。"], ["晚上", "南浦洞・光復路・BIFF 廣場", "回市區逛街散步，晚餐安排待決定。"], ["晚上", "返回飯店入住", "入住東橫 INN 釜山中央站。"]]
+        title: "抵達釜山・甘川與南浦", theme: "2027 年 1 月 29 日（五）｜先寄放行李，再到甘川文化村與南浦洞散步。",
+        label: "DAY 01 · ARRIVAL", art: "先把步調<br>放慢一點", en: "ARRIVE & SETTLE IN", tip: "甘川文化村有不少階梯與坡道，建議穿好走的鞋。南浦洞、光復路與 BIFF 廣場彼此很近，可以步行串起來；營業時間請出發前再確認。",
+        items: [["08:00", "台中機場起飛", "出發前往釜山；起飛時間為台灣當地時間。"], ["11:15", "抵達釜山金海國際機場", "入境、領取行李、購買交通卡。"], ["12:15–13:30", "前往飯店寄放行李", "東橫 INN 釜山中央站，先放行李再出發。"], ["13:30–14:30", "午餐", "可在中央站、南浦洞附近吃飯，選擇多，也方便接續行程。"], ["14:30–17:00", "甘川文化村", "參觀彩色山城、小王子地標、藝術巷弄，找咖啡廳休息。甘川文化村有不少階梯與坡道，建議穿好走的鞋。"], ["17:30–20:30", "南浦洞、光復路、BIFF 廣場", "逛街、吃晚餐、買伴手禮。這幾個地方彼此很近，可以步行串起來。", [["16:30–17:30", "國際市場", "先逛傳統市場、服飾和小物。市場一般約 09:00–20:00，但不少店家會在傍晚提早休息，所以放第一站最保險。"], ["17:30–18:00", "BIFF 廣場", "吃種子糖餅、魚板，看看電影節手印。街道本身全天可走，但小吃攤通常約 10:00–22:00，傍晚去很適合。"], ["18:00–19:15", "光復路商店街", "逛服飾、鞋店、美妝和品牌店。商店街多數店家約 10:00–21:00，這時候還有時間購物，不會太晚。"], ["19:30–21:00", "富平罐頭夜市場", "最後來吃夜市小吃當晚餐。夜市攤位約 19:30 開始營業，官方旅遊資訊列出的時間約為 19:30–23:30。"]]], ["20:30 以後", "返回飯店入住", "回東橫 INN 釜山中央站休息。"]]
       },
       {
         title: "影島藝術・大橋與廣安里夜景", theme: "2027 年 1 月 30 日（六）｜上午看展，下午看開橋，晚上欣賞無人機燈光秀。除活動場次外，以下時間為建議時段。",
@@ -611,36 +811,136 @@
         items: [["時間待定", "Skyline Luge Busan", "體驗斜坡滑車；入場時間與票券待確認。"], ["時間待定", "樂天 Premium Outlets 東釜山店", "逛街購物、用餐；停留時間與餐廳待決定。"], ["晚上", "返回西面 Airbnb", "繼續入住西面 Airbnb，返回方式待確認。"]]
       },
       {
-        title: "機張・廣安里夜色", theme: "寺院與海岸各留一段時間，晚上用廣安大橋收尾。",
+        title: "機張・廣安里夜色", theme: "2027 年 2 月 2 日（二）｜寺院與海岸各留一段時間，晚上用廣安大橋收尾。",
         label: "DAY 05 · EAST COAST", art: "從寺院到<br>海邊夜色", en: "TEMPLE TO CITY LIGHTS", tip: "機張景點較分散，建議先看公車班距；想減少轉乘可安排計程車接駁。",
         items: [["上午", "海東龍宮寺", "一早出發避開人潮，沿海岸步道參觀寺院。"], ["中午", "機張市場・海鮮午餐", "品嚐當季海鮮，出發前確認店家營業狀況。"], ["下午", "移動至廣安里", "回市區後沿廣安里海水浴場散步，找咖啡館看海。"], ["晚上", "廣安大橋夜景", "在海邊用晚餐，欣賞亮燈後的海景，再返回西面。"]]
       },
       {
-        title: "慢早餐・帶著回憶返程", theme: "最後一天不塞景點，留時間吃早餐、整理行李與前往機場。",
+        title: "慢早餐・帶著回憶返程", theme: "2027 年 2 月 3 日（三）｜最後一天不塞景點，留時間吃早餐、整理行李與前往機場。",
         label: "DAY 06 · SEE YOU AGAIN", art: "把海風<br>帶回家", en: "UNTIL NEXT TIME", tip: "預留前往機場與辦理登機時間；購物退稅、行李規定依航空公司公告為準。",
         items: [["早上", "西面早午餐", "睡飽再出門，在住宿附近吃早餐、補買伴手禮。"], ["中午", "取行李・前往機場", "依航班時間搭地鐵或預約接駁，預留交通緩衝。"], ["返程", "金海機場・回家", "確認航廈與報到時間，結束釜山 6 天 5 夜小旅行。"]]
       }
     ];
 
+    const mainTabs = Array.from(document.querySelectorAll(".main-tab"));
+    const showView = (name) => {
+      mainTabs.forEach((tab) => {
+        const selected = tab.dataset.view === name;
+        tab.setAttribute("aria-selected", String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+        document.querySelector(`#${tab.getAttribute("aria-controls")}`).hidden = !selected;
+      });
+    };
+    mainTabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => showView(tab.dataset.view));
+      tab.addEventListener("keydown", (event) => {
+        if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+        event.preventDefault();
+        const next = (index + (event.key === "ArrowRight" ? 1 : -1) + mainTabs.length) % mainTabs.length;
+        mainTabs[next].focus();
+        mainTabs[next].click();
+      });
+    });
+
     const tabs = Array.from(document.querySelectorAll(".day-tab"));
     const panel = document.querySelector("#day-panel");
+    const dayOneStops = [
+      { n: 1, name: "金海國際機場", latLng: [35.1796, 128.9486] },
+      { n: 2, name: "東橫 INN 釜山中央站", latLng: [35.1157, 129.0358] },
+      { n: 3, name: "午餐（中央站・南浦洞附近）", latLng: [35.1010, 129.0340] },
+      { n: 4, name: "甘川文化村", latLng: [35.0975, 129.0106] },
+      { n: 5, name: "南浦洞・光復路・BIFF 廣場", latLng: [35.0985, 129.0322] }
+    ];
+    let dayMap = null;
+    let nampoMap = null;
+
+    const initRouteMap = () => {
+      const canvas = document.querySelector("#route-map-canvas");
+      if (!canvas || !window.L) return;
+      canvas.hidden = false;
+      document.querySelector("#route-map-fallback").style.display = "none";
+      dayMap = L.map(canvas, { scrollWheelZoom: false });
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19,
+        attribution: "&copy; <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noreferrer\">OpenStreetMap</a> contributors"
+      }).addTo(dayMap);
+      const route = [...dayOneStops, dayOneStops[1]].map((stop) => stop.latLng);
+      L.polyline(route, { color: "#167c79", weight: 3, dashArray: "6 8" }).addTo(dayMap);
+      dayOneStops.forEach((stop) => {
+        const icon = L.divIcon({ className: "", html: `<div class="map-pin">${stop.n === 2 ? "2·6" : stop.n}</div>`, iconSize: [30, 26], iconAnchor: [15, 13] });
+        L.marker(stop.latLng, { icon, title: stop.name }).bindPopup(stop.name).addTo(dayMap);
+      });
+      dayMap.fitBounds(L.latLngBounds(route), { padding: [30, 30] });
+    };
+
+    const dayOneMap = `
+          <section class="route-map" aria-labelledby="route-map-title">
+            <h4 id="route-map-title">第一天路線地圖</h4>
+            <div id="route-map-canvas" class="route-map-canvas" hidden></div>
+            <svg id="route-map-fallback" viewBox="0 0 600 330" role="img" aria-label="第一天行程順序與大致位置示意圖：金海機場、東橫 INN 釜山中央站、午餐、甘川文化村、南浦洞商圈，最後回飯店">
+              <rect width="600" height="330" rx="14" fill="#e7f1ef"/>
+              <path d="M0 250 C120 235 190 300 300 285 C420 270 470 300 600 270 L600 330 L0 330 Z" fill="#b9dbe0"/>
+              <path d="M0 0 H600 V100 C520 110 470 90 400 110 C300 135 250 90 170 110 C100 125 60 105 0 120 Z" fill="#dfe9d6"/>
+              <text x="470" y="312" fill="#4e8a94" font-size="12" letter-spacing="3">BUSAN HARBOR</text>
+              <text x="24" y="28" fill="#6f8a6d" font-size="11">金海方向（西北）</text>
+              <path d="M70 70 L330 140" stroke="#167c79" stroke-width="2.5" stroke-dasharray="6 5" fill="none"/>
+              <path d="M330 140 L365 180 L160 245 L395 215" stroke="#167c79" stroke-width="2.5" stroke-dasharray="6 5" fill="none"/>
+              <path d="M395 215 C 450 190 430 130 345 135" stroke="#eb795f" stroke-width="2.5" stroke-dasharray="6 5" fill="none"/>
+              <g font-size="12" font-weight="700" fill="#fff" text-anchor="middle">
+                <circle cx="70" cy="70" r="15" fill="#172d35"/><text x="70" y="75">1</text>
+                <circle cx="330" cy="140" r="15" fill="#167c79"/><text x="330" y="145">2</text>
+                <circle cx="365" cy="180" r="15" fill="#167c79"/><text x="365" y="185">3</text>
+                <circle cx="160" cy="245" r="15" fill="#167c79"/><text x="160" y="250">4</text>
+                <circle cx="395" cy="215" r="15" fill="#eb795f"/><text x="395" y="220">5</text>
+                <circle cx="354" cy="118" r="11" fill="#172d35"/><text x="354" y="122">6</text>
+              </g>
+              <g font-size="12" fill="#172d35" font-weight="700">
+                <text x="92" y="64">金海國際機場</text>
+                <text x="206" y="130">東橫 INN 中央站</text>
+                <text x="388" y="168">午餐</text>
+                <text x="60" y="283">甘川文化村</text>
+                <text x="420" y="240">南浦洞・光復路・BIFF</text>
+              </g>
+            </svg>
+            <ol class="route-legend">
+              <li><b>1</b>機場</li><li><b>2</b>寄放行李</li><li><b>3</b>午餐</li><li><b>4</b>甘川文化村</li><li><b>5</b>南浦洞商圈</li><li><b>6</b>返回飯店</li>
+            </ol>
+            <p>地圖可拖曳、縮放，點圖釘看地點名稱；地點位置為概略標示。若地圖無法載入，會改顯示示意圖。<a href="https://www.google.com/maps/dir/Gimhae+International+Airport/Toyoko+Inn+Busan+Jungang+Station/Gamcheon+Culture+Village/Gukje+Market+Busan/Toyoko+Inn+Busan+Jungang+Station" target="_blank" rel="noreferrer">在 Google 地圖查看路線 ↗</a></p>
+          </section>`;
+
+    const renderItem = ([time, title, description, details]) => `
+            <li><time>${time}</time><div><strong>${title}${details ? `<button class="expand-btn" type="button" aria-expanded="false" aria-label="展開${title}細部行程" title="展開細部行程">＋</button>` : ""}</strong><p>${description}</p>${details ? `
+              <ol class="sub-schedule" hidden>${details.map(([t, name, text]) => `<li><time>${t}</time><div><strong>${name}</strong><p>${text}</p></div></li>`).join("")}</ol>
+              ${title === "南浦洞、光復路、BIFF 廣場" ? `
+              <section class="sub-route-map" aria-label="南浦洞商圈迷你地圖" hidden>
+                <h5>南浦洞商圈步行路線</h5>
+                <div class="sub-route-map-canvas"></div>
+                <p>節點位置為概略標示：國際市場、BIFF 廣場、光復路商店街、富平罐頭夜市場。</p>
+              </section>` : ""}` : ""}</div></li>`;
+
     const renderDay = (index) => {
       const day = days[index];
       const dayNumber = String(index + 1).padStart(2, "0");
+      const firstStop = day.items[0]?.[1] || "";
+      const lastStop = day.items[day.items.length - 1]?.[1] || "";
       panel.setAttribute("aria-labelledby", `tab-${index + 1}`);
       panel.innerHTML = `
-        <div class="day-art" aria-hidden="true">
+        <aside class="day-art${index === 2 ? " has-photos" : ""}" aria-label="第 ${dayNumber} 天摘要">
           <span class="art-label">${day.label}</span>
           <div class="art-title">${day.art}<small>${day.en}</small></div>
-        </div>
+          <div class="day-summary">
+            <strong>${day.items.length} 個主要行程節點</strong>
+            <span>起點：${firstStop}</span>
+            <span>終點：${lastStop}</span>
+          </div>
+        </aside>
         <div class="day-content">
           <div class="day-heading">
             <div><span class="day-number">DAY ${dayNumber} / 06</span><h3>${day.title}</h3></div>
           </div>
           <p class="day-theme">${day.theme}</p>
-          <ol class="schedule">${day.items.map(([time, title, description]) => `
-            <li><time>${time}</time><div><strong>${title}</strong><p>${description}</p></div></li>
-          `).join("")}</ol>
+          <ol class="schedule">${day.items.map(renderItem).join("")}</ol>
+          ${index === 0 ? dayOneMap : ""}
           ${index === 0 ? `
           <section class="transport" aria-label="機場到飯店交通方案">
             <h4>機場 → 東橫 INN 釜山中央站</h4>
@@ -687,6 +987,8 @@
           </section>` : ""}
           <div class="tip"><strong>小提醒</strong>　${day.tip}</div>
         </div>`;
+      if (dayMap) { dayMap.remove(); dayMap = null; }
+      if (index === 0) initRouteMap();
     };
 
     tabs.forEach((tab, index) => {
@@ -707,6 +1009,55 @@
         tabs[next].click();
       });
     });
+
+    panel.addEventListener("click", (event) => {
+      const button = event.target.closest(".expand-btn");
+      if (!button) return;
+      const item = button.closest("li");
+      const list = item.querySelector(".sub-schedule");
+      const mapSection = item.querySelector(".sub-route-map");
+      const open = button.getAttribute("aria-expanded") !== "true";
+      button.setAttribute("aria-expanded", String(open));
+      button.textContent = open ? "－" : "＋";
+      list.hidden = !open;
+      if (mapSection) mapSection.hidden = !open;
+
+      if (mapSection && open && window.L) {
+        if (nampoMap) nampoMap.remove();
+        const canvas = mapSection.querySelector(".sub-route-map-canvas");
+        nampoMap = L.map(canvas, { scrollWheelZoom: false });
+        L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+          maxZoom: 19,
+          attribution: "&copy; <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noreferrer\">OpenStreetMap</a> contributors"
+        }).addTo(nampoMap);
+
+        const stops = [
+          { n: 1, name: "國際市場", latLng: [35.1017, 129.0271] },
+          { n: 2, name: "BIFF 廣場", latLng: [35.0988, 129.0296] },
+          { n: 3, name: "光復路商店街", latLng: [35.0985, 129.0322] },
+          { n: 4, name: "富平罐頭夜市場", latLng: [35.1010, 129.0318] }
+        ];
+        const route = stops.map((stop) => stop.latLng);
+        L.polyline(route, { color: "#eb795f", weight: 3, dashArray: "6 8" }).addTo(nampoMap);
+        stops.forEach((stop) => {
+          const icon = L.divIcon({
+            className: "",
+            html: `<div class="map-pin">${stop.n}</div>`,
+            iconSize: [30, 26],
+            iconAnchor: [15, 13]
+          });
+          L.marker(stop.latLng, { icon, title: stop.name }).bindPopup(stop.name).addTo(nampoMap);
+        });
+        nampoMap.fitBounds(L.latLngBounds(route), { padding: [24, 24] });
+      }
+
+      if (mapSection && !open && nampoMap) {
+        nampoMap.remove();
+        nampoMap = null;
+      }
+    });
+
+    renderDay(0);
   </script>
 </body>
 </html>

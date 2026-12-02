@@ -1,1 +1,24 @@
 # 2027_busan
+
+## 地圖嵌入準則
+
+行程頁的路線地圖使用 **Leaflet + OpenStreetMap**，實作在 `index.html` 的 `initRouteMap()`。
+
+1. **函式庫**：從 unpkg 載入 Leaflet 1.9.4（CSS 與 JS），並加上 SRI 驗證。
+2. **圖磚**：使用官方 OSM 圖磚 `https://tile.openstreetmap.org/{z}/{x}/{y}.png`，並保留 `© OpenStreetMap contributors` 授權標示。
+3. **不要用 `file://` 開啟**：OSM 圖磚政策要求請求帶有 Referer，`file://` 沒有，會顯示 `403 Access blocked`。請改用 `http(s)://` 開啟：
+   - 本機預覽：`npx serve`、`python -m http.server` 或 VS Code Live Server，再開 `http://localhost:<port>/`。
+   - 正式發布：部署到 GitHub Pages 等 `https://` 網址。
+4. **不要換成其他免費圖磚**：CARTO 需要 API key，OSM France HOT 不穩定（HTTP 500），已測試不適用。
+5. **地點標示**：用 `L.divIcon` 的編號圖釘加虛線路線，座標為概略值（`dayOneStops`），以 `fitBounds` 自動縮放。
+6. **切換日期**：離開含地圖的日子前要 `dayMap.remove()`，避免重複初始化。
+7. **Fallback**：Leaflet 載入失敗時顯示 `#route-map-fallback` 的 SVG 示意圖，並提供 Google 地圖連結。
+8. **用量限制**：僅供個人小流量使用，不要大量預載或批次下載圖磚。
+
+## 每日行程版面準則
+
+1. **日期導覽**：日期保持在行程卡上方橫向排列，不佔用主卡片左右欄。
+2. **桌面版主卡片**：左側固定約 260px，作為有實際資訊的當日摘要，包含日期主題、主要節點數、起點與終點；右側承載時程、地圖與交通等詳細內容。
+3. **平板與手機**：寬度 980px 以下日期改為可水平捲動；760px 以下行程卡改為上下單欄，左側摘要縮為頂部橫幅。
+4. **整體寬度**：頁面主容體使用寬螢幕上限 1440px，縮小側邊空白並保留 24px 以上外距。
+5. **展開細節地圖**：「南浦洞、光復路、BIFF 廣場」展開後嵌入迷你 Leaflet 地圖，並在展開／收合時建立或移除地圖實例，避免重複初始化。
