@@ -292,6 +292,25 @@
     .info-card { max-width: 860px; }
     .info-card h3 { font-size: 22px; }
 
+    .exchange-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, .85fr); gap: 18px; align-items: start; }
+    .exchange-layout .plan-card + .plan-card { margin-top: 18px; }
+    .exchange-map { position: sticky; top: 16px; }
+    .exchange-map h3, .exchange-shops h3 { margin-bottom: 8px; }
+    .exchange-map p, .exchange-shops p { color: var(--muted); font-size: 12px; }
+    .exchange-map-canvas { height: 380px; border: 1px solid var(--line); border-radius: 14px; }
+    .exchange-map-canvas[hidden] { display: none; }
+    .exchange-map-controls { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+    .exchange-map-controls[hidden] { display: none; }
+    .exchange-map-controls button { padding: 7px 12px; border: 1px solid var(--line); border-radius: 99px; background: var(--white); color: var(--teal); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .exchange-map-controls button:hover { border-color: var(--teal); }
+    .exchange-shop { padding: 15px 0; border-top: 1px solid var(--line); }
+    .exchange-shop h4 { margin: 0 0 5px; font-size: 14px; }
+    .exchange-shop h4 b { display: inline-grid; width: 23px; height: 23px; margin-right: 7px; place-items: center; border-radius: 50%; background: var(--teal); color: white; font-size: 11px; }
+    .exchange-shop p { margin: 4px 0; overflow-wrap: anywhere; }
+    .exchange-shop a, .exchange-map a { color: var(--teal); font-weight: 700; }
+    .exchange-tips { margin: 0; padding-left: 20px; font-size: 13px; }
+    .exchange-tips li + li { margin-top: 10px; }
+
     .day-tab {
       min-height: 74px;
       padding: 11px;
@@ -641,6 +660,9 @@
       }
       .day-tab { min-height: 62px; border-radius: 12px; text-align: center; }
       .info-list { grid-template-columns: 1fr; }
+      .exchange-layout { grid-template-columns: 1fr; }
+      .exchange-map { position: static; }
+      .exchange-map-canvas { height: 300px; }
       .day-tab { min-height: 62px; }
       .itinerary-card { grid-template-columns: 1fr; }
       .day-art { min-height: 210px; padding: 20px; }
@@ -688,6 +710,7 @@
       <button class="main-tab" id="main-tab-entry" role="tab" aria-selected="false" aria-controls="view-entry" tabindex="-1" data-view="entry">入境須知</button>
       <button class="main-tab" id="main-tab-tax" role="tab" aria-selected="false" aria-controls="view-tax" tabindex="-1" data-view="tax">退稅須知</button>
       <button class="main-tab" id="main-tab-transport" role="tab" aria-selected="false" aria-controls="view-transport" tabindex="-1" data-view="transport">交通工具</button>
+      <button class="main-tab" id="main-tab-exchange" role="tab" aria-selected="false" aria-controls="view-exchange" tabindex="-1" data-view="exchange">換匯指南</button>
       <button class="main-tab" id="main-tab-stay" role="tab" aria-selected="false" aria-controls="view-stay" tabindex="-1" data-view="stay">住宿與預算</button>
     </div>
 
@@ -764,6 +787,80 @@
       </div>
     </section>
 
+    <section class="view" id="view-exchange" role="tabpanel" aria-labelledby="main-tab-exchange" hidden>
+      <div class="section-heading">
+        <div><p class="section-kicker">MONEY EXCHANGE</p><h2>換匯與付款指南</h2></div>
+        <p class="section-intro">第一天逛南浦洞時順路比較，入住西面後也能就近換匯。</p>
+      </div>
+      <div class="exchange-layout">
+        <div>
+          <div class="plan-card exchange-shops">
+            <h3>南浦洞・西面換錢所</h3>
+            <p>匯率、優惠券、可收貨幣與營業時間可能變動，請於出發前確認；比較時以實際拿到的韓元為準。</p>
+            <article class="exchange-shop" data-number="1" data-area="nampo" data-lat="35.0978" data-lng="129.0275">
+              <h4><b>1</b><span>Money Box 南浦店</span></h4>
+              <p>札嘎其站 7 號出口附近，有優惠活動；曾有 24 小時自助換錢機，機台是否營運及收受台幣請先確認。</p>
+              <p>地址：부산 중구 광복로 38 1층 A1호</p>
+              <p>營業時間：官方曾列 09:00–20:00，實際以店家公告為準。</p>
+              <a class="exchange-map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJkbHcsknpaDURs2shr2eGfmQ" target="_blank" rel="noreferrer">google map</a> · <a class="exchange-map-link" href="https://map.naver.com/p/search/머니박스%20남포지점" target="_blank" rel="noreferrer">naver map</a>
+            </article>
+            <article class="exchange-shop" data-number="2" data-area="nampo" data-lat="35.0982" data-lng="129.0317">
+              <h4><b>2</b><span>釜山換錢所</span></h4>
+              <p>在地換錢所，可與附近店家比較台幣實際報價。</p>
+              <p>參考地址：부산 중구 광복로85번길 17（位置與是否營業待確認）</p>
+              <p>營業時間：約 09:00–20:00，時間不固定，請先確認。</p>
+              <a class="exchange-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%EB%B6%80%EC%82%B0%20%EC%A4%91%EA%B5%AC%20%EA%B4%91%EB%B3%B5%EB%A1%9C85%EB%B2%88%EA%B8%B8%2017" target="_blank" rel="noreferrer">google map</a> · <a class="exchange-map-link" href="https://map.naver.com/p/search/부산%20중구%20광복로85번길%2017" target="_blank" rel="noreferrer">naver map</a>
+            </article>
+            <article class="exchange-shop" data-number="3" data-area="nampo" data-lat="35.09843" data-lng="129.0329">
+              <h4><b>3</b><span>友利換錢所</span></h4>
+              <p>南浦站 7 號出口附近；可與其他店家比較。近期資料指出已搬遷，勿使用舊址 97번길 14。</p>
+              <p>新址：부산 중구 광복로97번길 1 1층</p>
+              <p>營業時間：參考 08:30–19:30，請先確認。</p>
+              <a class="exchange-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%EB%B6%80%EC%82%B0%20%EC%A4%91%EA%B5%AC%20%EA%B4%91%EB%B3%B5%EB%A1%9C97%EB%B2%88%EA%B8%B8%201" target="_blank" rel="noreferrer">google map</a> · <a class="exchange-map-link" href="https://map.naver.com/p/search/부산%20중구%20광복로97번길%201" target="_blank" rel="noreferrer">naver map</a>
+            </article>
+            <article class="exchange-shop" data-number="4" data-area="seomyeon" data-lat="35.15605" data-lng="129.05798">
+              <h4><b>4</b><span>娜英換錢所（老奶奶換錢所）</span></h4>
+              <p>西面市場附近，可與 Money Box 比較。營業與公休日資訊有不同版本，前往前請先確認。</p>
+              <p>地址：부산 부산진구 서면로 60</p>
+              <a class="exchange-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%EB%82%98%EC%98%81%ED%99%98%EC%A0%84%EC%86%8C%20%EB%B6%80%EC%82%B0" target="_blank" rel="noreferrer">google map</a> · <a class="exchange-map-link" href="https://map.naver.com/p/search/나영환전소%20부산" target="_blank" rel="noreferrer">naver map</a>
+            </article>
+            <article class="exchange-shop" data-number="5" data-area="seomyeon" data-lat="35.1561961" data-lng="129.0585080">
+              <h4><b>5</b><span>Money Box 西面店</span></h4>
+              <p>西面站 7 號出口附近，有時提供優惠；週日與假日營業情況請先確認。</p>
+              <p>地址：부산 부산진구 서면로 56 1층 아2호</p>
+              <p>營業時間：官方曾列 08:00–20:00，實際以店家公告為準。</p>
+              <a class="exchange-map-link" href="https://www.google.com/maps/place/?q=place_id:ChIJjzYmXm3raDURydfO8aevrcA" target="_blank" rel="noreferrer">google map</a> · <a class="exchange-map-link" href="https://map.naver.com/p/search/머니박스%20서면지점" target="_blank" rel="noreferrer">naver map</a>
+            </article>
+          </div>
+          <div class="plan-card">
+            <h3>換匯與付款小提醒</h3>
+            <ol class="exchange-tips">
+              <li><strong>先備少量韓元：</strong>第一天可準備約 ₩30,000–50,000，供交通卡儲值、餐飲及臨時支出；市區再視需要換匯。</li>
+              <li><strong>整趟現金預算：</strong>以刷卡為主，每人可先抓約 ₩100,000–200,000；依天數、交通及市場消費調整。</li>
+              <li><strong>現場比價：</strong>確認店家收台幣，直接詢問同樣 NT$10,000 可實領多少韓元及是否有手續費。帶護照正本，領錢後當場點清並分開存放。</li>
+              <li><strong>刷卡和 ATM：</strong>準備不同卡組織的備用卡，事先確認海外手續費及提款功能；刷卡或提款若詢問幣別，選 KRW 並拒絕動態貨幣轉換（DCC）。</li>
+              <li><strong>保留小鈔：</strong>市場、小吃攤與部分交通卡儲值可能需要現金；交通卡儲值方式依卡種及設備而異。</li>
+              <li><strong>匯率試算：</strong>假設 1 TWD = 40 KRW，NT$1,000 約 ₩40,000、NT$5,000 約 ₩200,000；僅為計算範例，非即時或實際報價。</li>
+              <li><strong>WOWPASS 非必需：</strong>若使用信用卡加交通卡已足夠，可不辦；如使用 WOWPASS，其消費與交通卡餘額需分開儲值。</li>
+            </ol>
+          </div>
+        </div>
+        <div class="plan-card exchange-map">
+          <h3>換錢所地圖</h3>
+          <p>點擊圖釘可開啟 Google 或 Naver 地圖搜尋。圖釘位置為概略標示；1、2 的精確位置及釜山換錢所地址尚待確認，請核對搜尋結果。</p>
+          <div class="exchange-map-controls" hidden>
+            <button type="button" data-exchange-area="all">全部</button>
+            <button type="button" data-exchange-area="nampo">南浦洞</button>
+            <button type="button" data-exchange-area="seomyeon">西面</button>
+          </div>
+          <div id="exchange-map-canvas" class="exchange-map-canvas" aria-label="換錢所位置地圖" hidden></div>
+          <p id="exchange-map-fallback">地圖未能載入時，請使用各店的 Google 或 Naver 地圖連結。</p>
+          <p id="exchange-map-tile-error" hidden>部分地圖圖磚載入失敗，請改用各店的 Google 或 Naver 地圖連結。</p>
+          <p>資料參考：Money Box 官方資訊、Creatrip 換匯指南。查核日期：2026-12-07。</p>
+        </div>
+      </div>
+    </section>
+
     <section class="view planning" id="view-stay" role="tabpanel" aria-labelledby="main-tab-stay" aria-label="住宿與預算建議" hidden>
       <div class="plan-card">
         <p class="section-kicker">STAY SOMEWHERE CENTRAL</p>
@@ -822,6 +919,39 @@
       }
     ];
 
+    let exchangeMap = null;
+    const initExchangeMap = () => {
+      if (!window.L || exchangeMap) return;
+      const canvas = document.querySelector("#exchange-map-canvas");
+      const shops = Array.from(document.querySelectorAll(".exchange-shop"));
+      canvas.hidden = false;
+      exchangeMap = L.map(canvas, { scrollWheelZoom: false });
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19,
+        attribution: "&copy; <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noreferrer\">OpenStreetMap</a> contributors"
+      }).on("tileerror", () => { document.querySelector("#exchange-map-tile-error").hidden = false; }).addTo(exchangeMap);
+      shops.forEach((shop) => {
+        const name = shop.querySelector("h4 span").textContent;
+        const icon = L.divIcon({ className: "", html: `<div class="map-pin">${shop.dataset.number}</div>`, iconSize: [30, 26], iconAnchor: [15, 13] });
+        const popup = document.createElement("div");
+        const title = document.createElement("strong");
+        title.textContent = name;
+        popup.append(title);
+        shop.querySelectorAll(".exchange-map-link").forEach((link) => {
+          popup.append(document.createElement("br"), link.cloneNode(true));
+        });
+        L.marker([Number(shop.dataset.lat), Number(shop.dataset.lng)], { icon, title: name }).bindPopup(popup).addTo(exchangeMap);
+      });
+      const fitArea = (area) => {
+        const selected = shops.filter((shop) => area === "all" || shop.dataset.area === area);
+        exchangeMap.fitBounds(L.latLngBounds(selected.map((shop) => [Number(shop.dataset.lat), Number(shop.dataset.lng)])), { padding: [30, 30], maxZoom: 16 });
+      };
+      document.querySelectorAll("[data-exchange-area]").forEach((button) => button.addEventListener("click", () => fitArea(button.dataset.exchangeArea)));
+      document.querySelector(".exchange-map-controls").hidden = false;
+      document.querySelector("#exchange-map-fallback").hidden = true;
+      fitArea("all");
+    };
+
     const mainTabs = Array.from(document.querySelectorAll(".main-tab"));
     const showView = (name) => {
       mainTabs.forEach((tab) => {
@@ -830,6 +960,10 @@
         tab.tabIndex = selected ? 0 : -1;
         document.querySelector(`#${tab.getAttribute("aria-controls")}`).hidden = !selected;
       });
+      if (name === "exchange") {
+        initExchangeMap();
+        if (exchangeMap) exchangeMap.invalidateSize();
+      }
     };
     mainTabs.forEach((tab, index) => {
       tab.addEventListener("click", () => showView(tab.dataset.view));
@@ -905,7 +1039,7 @@
             <ol class="route-legend">
               <li><b>1</b>機場</li><li><b>2</b>寄放行李</li><li><b>3</b>午餐</li><li><b>4</b>甘川文化村</li><li><b>5</b>南浦洞商圈</li><li><b>6</b>返回飯店</li>
             </ol>
-            <p>地圖可拖曳、縮放，點圖釘看地點名稱；地點位置為概略標示。若地圖無法載入，會改顯示示意圖。<a href="https://www.google.com/maps/dir/Gimhae+International+Airport/Toyoko+Inn+Busan+Jungang+Station/Gamcheon+Culture+Village/Gukje+Market+Busan/Toyoko+Inn+Busan+Jungang+Station" target="_blank" rel="noreferrer">在 Google 地圖查看路線 ↗</a></p>
+            <p>地圖可拖曳、縮放，點圖釘看地點名稱；地點位置為概略標示。若地圖無法載入，會改顯示示意圖。路線：<a href="https://www.google.com/maps/dir/Gimhae+International+Airport/Toyoko+Inn+Busan+Jungang+Station/Gamcheon+Culture+Village/Gukje+Market+Busan/Toyoko+Inn+Busan+Jungang+Station" target="_blank" rel="noreferrer">google map</a></p>
           </section>`;
 
     const renderItem = ([time, title, description, details]) => `
