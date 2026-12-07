@@ -4,6 +4,8 @@
 
 在網頁新增景點或餐廳時，必須同時提供該地點的 Google Maps 和 Naver Map 連結；若使用搜尋連結，須確認搜尋內容對應正確地點。所有地圖連結的顯示文字統一為 `google map`、`naver map`。
 
+Google 地圖連結應使用官方跨平台 Maps URL；搜尋地點時使用 `https://www.google.com/maps/search/?api=1&query=...`，並提供店名或地址。若使用 Place ID，另以 `query_place_id` 傳入，不要把 `place_id` 當作搜尋文字；`query` 仍必須保留，作為找不到 Place ID 時的備用搜尋。
+
 ## 地圖嵌入準則
 
 行程頁的路線地圖使用 **Leaflet + OpenStreetMap**，實作在 `index.html` 的 `initRouteMap()`。
