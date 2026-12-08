@@ -604,6 +604,15 @@
     .hotel-row strong { display: block; font-size: 13px; }
     .hotel-row span { color: var(--muted); font-size: 11px; }
     .hotel-tag { align-self: center; padding: 5px 9px; border-radius: 99px; background: #eaf3ef; color: var(--teal) !important; white-space: nowrap; }
+    .plan-card.wide { grid-column: 1 / -1; }
+    .hotel-benefits { margin: 0 0 16px; padding-left: 18px; color: #47625f; font-size: 12px; line-height: 1.7; }
+    .hotel-benefits li + li { margin-top: 4px; }
+    .room-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .room-table th, .room-table td { padding: 10px 8px; border-top: 1px solid var(--line); text-align: left; }
+    .room-table th { color: var(--muted); font-weight: 600; font-size: 11px; }
+    .room-table td:last-child, .room-table th:last-child { text-align: right; white-space: nowrap; }
+    .map-links { display: flex; gap: 12px; margin-top: 14px; font-size: 12px; }
+    .map-links a { color: var(--teal); font-weight: 600; }
 
     .budget {
       display: grid;
@@ -699,7 +708,7 @@
 
     <section class="trip-facts" aria-label="行程摘要">
       <div class="fact"><div class="fact-label">旅行長度</div><div class="fact-value">6 天 5 夜</div></div>
-      <div class="fact"><div class="fact-label">前兩晚住宿</div><div class="fact-value">東橫 INN 釜山中央站</div></div>
+      <div class="fact"><div class="fact-label">前兩晚住宿</div><div class="fact-value">東橫 INN 釜山站 1 號店</div></div>
       <div class="fact"><div class="fact-label">移動方式</div><div class="fact-value">待確認</div></div>
       <div class="fact"><div class="fact-label">旅行節奏</div><div class="fact-value">海景 × 美食 × 散步</div></div>
     </section>
@@ -865,9 +874,35 @@
       <div class="plan-card">
         <p class="section-kicker">STAY SOMEWHERE CENTRAL</p>
         <h3>住宿安排</h3>
-        <div class="hotel-row"><div><strong>東橫 INN 釜山中央站</strong><span>1/29 入住，1/31 退房；第一天先寄放行李</span></div><span class="hotel-tag">DAY 1–2</span></div>
+        <div class="hotel-row"><div><strong>東橫 INN 釜山站 1 號店</strong><span>1/29 入住，1/31 退房；第一天先寄放行李</span></div><span class="hotel-tag">DAY 1–2</span></div>
         <div class="hotel-row"><div><strong>西面 Airbnb</strong><span>1/31 入住，2/3 退房；地址與入住細節待確認</span></div><span class="hotel-tag">DAY 3–5</span></div>
         <div class="tip"><strong>住宿提醒</strong>　確認兩處住宿的入住、退房及行李寄放安排，特別是週日換住宿當天。</div>
+      </div>
+      <div class="plan-card wide">
+        <p class="section-kicker">TOYOKO INN BUSAN STATION NO.1</p>
+        <h3>東橫 INN 釜山站 1 號店</h3>
+        <ul class="hotel-benefits">
+          <li><strong>交通便利</strong>：步行約 2 分鐘可到釜山地鐵 1 號線釜山站，鄰近 KTX 釜山站，適合以地鐵為主要交通工具的自由行旅客。</li>
+          <li><strong>免費早餐</strong>：提供免費自助早餐（06:30–09:00），有韓式料理及多種餐點，出門前可先吃飽。</li>
+          <li><strong>入住與退房</strong>：入住 15:00 起，退房 10:00 前；退房時間較早，建議提前整理行李，退房後可詢問是否能寄放行李。</li>
+          <li><strong>行李寄放</strong>：入住前與退房後都可寄放行李，適合抵達當天先去景點，或最後一天繼續觀光。</li>
+          <li><strong>大廳 WOWPASS 機台</strong>：可使用 WOWPASS 相關換匯及儲值服務，對第一次前往韓國的旅客較方便。</li>
+        </ul>
+        <table class="room-table">
+          <thead>
+            <tr><th>房型</th><th>訂單編號</th><th>價格（韓元）</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1 雙人床</td><td>5715617</td><td>₩167,450</td></tr>
+            <tr><td>2 單人床</td><td>5715616</td><td>₩192,850</td></tr>
+            <tr><td>單人間</td><td>5729280</td><td>₩133,450</td></tr>
+          </tbody>
+        </table>
+        <div class="tip"><strong>費用提醒</strong>　房間配置與人數不同，住宿金額由同行人數均分。</div>
+        <div class="map-links">
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=Toyoko%20Inn%20Busan%20Station%20No.1%2C%2012%20Jungang-daero%20196beon-gil%2C%20Dong-gu%2C%20Busan" target="_blank" rel="noreferrer">google map</a>
+          <a href="https://map.naver.com/p/search/토요코인호텔%20부산역1점" target="_blank" rel="noreferrer">naver map</a>
+        </div>
       </div>
       <div class="plan-card">
         <p class="section-kicker">A SIMPLE BUDGET</p>
@@ -890,12 +925,12 @@
       {
         title: "抵達釜山・甘川與南浦", theme: "2027 年 1 月 29 日（五）｜先寄放行李，再到甘川文化村與南浦洞散步。",
         label: "DAY 01 · ARRIVAL", art: "先把步調<br>放慢一點", en: "ARRIVE & SETTLE IN", tip: "甘川文化村有不少階梯與坡道，建議穿好走的鞋。南浦洞、光復路與 BIFF 廣場彼此很近，可以步行串起來；營業時間請出發前再確認。",
-        items: [["08:00", "台中機場起飛", "出發前往釜山；起飛時間為台灣當地時間。"], ["11:15", "抵達釜山金海國際機場", "入境、領取行李、購買交通卡。"], ["12:15–13:30", "前往飯店寄放行李", "東橫 INN 釜山中央站，先放行李再出發。"], ["13:30–14:30", "午餐", "可在中央站、南浦洞附近吃飯，選擇多，也方便接續行程。"], ["14:30–17:00", "甘川文化村", "參觀彩色山城、小王子地標、藝術巷弄，找咖啡廳休息。甘川文化村有不少階梯與坡道，建議穿好走的鞋。"], ["17:30–20:30", "南浦洞、光復路、BIFF 廣場", "逛街、吃晚餐、買伴手禮。這幾個地方彼此很近，可以步行串起來。", [["16:30–17:30", "國際市場", "先逛傳統市場、服飾和小物。市場一般約 09:00–20:00，但不少店家會在傍晚提早休息，所以放第一站最保險。"], ["17:30–18:00", "BIFF 廣場", "吃種子糖餅、魚板，看看電影節手印。街道本身全天可走，但小吃攤通常約 10:00–22:00，傍晚去很適合。"], ["18:00–19:15", "光復路商店街", "逛服飾、鞋店、美妝和品牌店。商店街多數店家約 10:00–21:00，這時候還有時間購物，不會太晚。"], ["19:30–21:00", "富平罐頭夜市場", "最後來吃夜市小吃當晚餐。夜市攤位約 19:30 開始營業，官方旅遊資訊列出的時間約為 19:30–23:30。"]]], ["20:30 以後", "返回飯店入住", "回東橫 INN 釜山中央站休息。"]]
+        items: [["08:00", "台中機場起飛", "出發前往釜山；起飛時間為台灣當地時間。"], ["11:15", "抵達釜山金海國際機場", "入境、領取行李、購買交通卡。"], ["12:30–13:30", "前往飯店寄放行李", "東橫 INN 釜山站 1 號店，先放行李再出發。"], ["13:30–14:30", "午餐", "可在釜山站、南浦洞附近吃飯，選擇多，也方便接續行程。"], ["14:30–17:00", "甘川文化村", "參觀彩色山城、小王子地標、藝術巷弄，找咖啡廳休息。甘川文化村有不少階梯與坡道，建議穿好走的鞋。"], ["17:30–20:30", "南浦洞、光復路、BIFF 廣場", "逛街、吃晚餐、買伴手禮。這幾個地方彼此很近，可以步行串起來。", [["16:30–17:30", "國際市場", "先逛傳統市場、服飾和小物。市場一般約 09:00–20:00，但不少店家會在傍晚提早休息，所以放第一站最保險。"], ["17:30–18:00", "BIFF 廣場", "吃種子糖餅、魚板，看看電影節手印。街道本身全天可走，但小吃攤通常約 10:00–22:00，傍晚去很適合。"], ["18:00–19:15", "光復路商店街", "逛服飾、鞋店、美妝和品牌店。商店街多數店家約 10:00–21:00，這時候還有時間購物，不會太晚。"], ["19:30–21:00", "富平罐頭夜市場", "最後來吃夜市小吃當晚餐。夜市攤位約 19:30 開始營業，官方旅遊資訊列出的時間約為 19:30–23:30。"]]], ["20:30 以後", "返回飯店入住", "回東橫 INN 釜山站 1 號店休息。"]]
       },
       {
         title: "影島藝術・大橋與廣安里夜景", theme: "2027 年 1 月 30 日（六）｜上午看展，下午看開橋，晚上欣賞無人機燈光秀。除活動場次外，以下時間為建議時段。",
         label: "DAY 02 · ART & LIGHTS", art: "藝術與海<br>點亮夜空", en: "ART & LIGHTS", tip: "開橋及燈光秀可能因天候或其他因素異動，出發前與當天請確認官方公告；若因天候取消，21:00 場也可能受影響。廣安里海邊夜晚較冷，記得防風保暖。<br><a href=\"https://www.gwangallimdrone.co.kr/en/notice\" target=\"_blank\" rel=\"noreferrer\">無人機燈光秀官方公告 ↗</a>",
-        items: [["10:00", "ARTE MUSEUM BUSAN", "預計開館時入場，安排約 1.5 小時參觀；開館時間與門票資訊請出發前確認。"], ["約 11:30", "午餐", "建議在影島大橋附近用餐，地點待決定；預留前往觀賞位置的時間。"], ["約 13:30", "抵達影島大橋附近", "提前找位置，若需過橋，建議在開橋前完成。"], ["14:00", "影島大橋開橋", "預計 14:00–14:15 觀賞開橋，實際安排以當天公告為準。"], ["下午", "自由活動・休息", "開橋後保留彈性時間；景點或咖啡廳待決定。"], ["約 17:30", "前往廣安里・晚餐", "預留移動及晚餐時間，交通方式與餐廳待決定。"], ["約 18:30", "抵達廣安里海邊", "提前找位置，準備欣賞燈光秀。"], ["19:00", "廣安里無人機燈光秀", "以 19:00 場為目標；21:00 為備選場次，實際演出以官方公告為準。"], ["演出後", "返回飯店", "返回東橫 INN 釜山中央站，第二晚住宿與第一晚相同。"]]
+        items: [["10:00–11:30", "ARTE MUSEUM BUSAN", "參觀美術館，預計停留約 1.5 小時，11:30 左右離開；開館時間與門票資訊請出發前確認。"], ["11:30–13:30", "午餐", "餐廳尚未決定，自行尋找適合的餐廳；預留用餐及搭計程車前往影島大橋的時間。"], ["13:30–14:00", "抵達影島大橋附近", "提前抵達，找適合觀賞開橋的位置，預留拍照及步行時間。"], ["14:00", "影島大橋開橋", "觀賞開橋，實際安排以當天公告為準；結束後搭計程車前往廣安里，預計 14:30–15:00 抵達，依路況調整。"], ["15:00–17:00", "廣安里散步、小店與咖啡廳", "廣安里不只是海邊景點，也有不少特色咖啡廳、文創小店及生活選物店；看到喜歡的再進去，不需要把店家排滿。", [["15:00–16:00", "小店、文創選物", "可在廣安站周邊與廣南路巷弄逛文具、明信片、飾品、生活用品與伴手禮；可用 Naver Map 搜尋「광안리 소품샵」（小物店）、「광안리 문구점」（文具店）、「광안리 편집샵」（選物店），當天挑幾間順路的即可。"], ["16:00–17:00", "特色咖啡廳", "海景咖啡廳、甜點店或特色茶飲店，可坐著欣賞廣安大橋，享受悠閒的下午。"]]], ["17:00–17:40", "廣安里海邊散步", "沿廣安里海水浴場散步、拍攝廣安大橋與海景，視天氣及日落時間安排拍照。"], ["17:40–18:20", "小吃、簡單墊胃", "表演前不安排正式晚餐，先買魚板、糖餅、炸物等方便拿著走的小吃。"], ["18:20–18:40", "尋找觀賞位置", "提前前往海邊找適合觀賞無人機秀的位置，預留人潮及步行時間；廣安里週六晚上人潮較多。"], ["19:00", "廣安里無人機燈光秀", "觀賞無人機與廣安大橋夜景；場次與是否因天氣取消，以官方公告為準。"], ["19:15–19:45", "表演後拍照", "海邊拍照、欣賞廣安大橋夜景，慢慢散步。"], ["19:45–21:00", "正式晚餐", "表演結束後再用餐，晚餐類型與餐廳保留彈性，不需要為了表演壓縮用餐時間。"], ["21:00 起", "搭地鐵返回東橫 INN 釜山站 1 號店", "廣安站（광안역）→ 地鐵 2 號線 → 西面站（서면역）→ 轉 1 號線 → 釜山站（부산역）；含步行、等車與轉乘約需 45–60 分鐘，出發前確認末班車時間。"]]
       },
       {
         title: "慶州一日遊・換住西面", theme: "2027 年 1 月 31 日（日）｜從釜山前往慶州一日遊，當晚改住西面 Airbnb。",
@@ -980,8 +1015,8 @@
     const panel = document.querySelector("#day-panel");
     const dayOneStops = [
       { n: 1, name: "金海國際機場", latLng: [35.1796, 128.9486] },
-      { n: 2, name: "東橫 INN 釜山中央站", latLng: [35.1157, 129.0358] },
-      { n: 3, name: "午餐（中央站・南浦洞附近）", latLng: [35.1010, 129.0340] },
+      { n: 2, name: "東橫 INN 釜山站 1 號店", latLng: [35.1141, 129.0407] },
+            { n: 3, name: "午餐（釜山站・南浦洞附近）", latLng: [35.1010, 129.0340] },
       { n: 4, name: "甘川文化村", latLng: [35.0975, 129.0106] },
       { n: 5, name: "南浦洞・光復路・BIFF 廣場", latLng: [35.0985, 129.0322] }
     ];
@@ -1011,7 +1046,7 @@
           <section class="route-map" aria-labelledby="route-map-title">
             <h4 id="route-map-title">第一天路線地圖</h4>
             <div id="route-map-canvas" class="route-map-canvas" hidden></div>
-            <svg id="route-map-fallback" viewBox="0 0 600 330" role="img" aria-label="第一天行程順序與大致位置示意圖：金海機場、東橫 INN 釜山中央站、午餐、甘川文化村、南浦洞商圈，最後回飯店">
+            <svg id="route-map-fallback" viewBox="0 0 600 330" role="img" aria-label="第一天行程順序與大致位置示意圖：金海機場、東橫 INN 釜山站 1 號店、午餐、甘川文化村、南浦洞商圈，最後回飯店">
               <rect width="600" height="330" rx="14" fill="#e7f1ef"/>
               <path d="M0 250 C120 235 190 300 300 285 C420 270 470 300 600 270 L600 330 L0 330 Z" fill="#b9dbe0"/>
               <path d="M0 0 H600 V100 C520 110 470 90 400 110 C300 135 250 90 170 110 C100 125 60 105 0 120 Z" fill="#dfe9d6"/>
@@ -1030,7 +1065,7 @@
               </g>
               <g font-size="12" fill="#172d35" font-weight="700">
                 <text x="92" y="64">金海國際機場</text>
-                <text x="206" y="130">東橫 INN 中央站</text>
+                <text x="206" y="130">東橫 INN 釜山站</text>
                 <text x="388" y="168">午餐</text>
                 <text x="60" y="283">甘川文化村</text>
                 <text x="420" y="240">南浦洞・光復路・BIFF</text>
@@ -1039,7 +1074,7 @@
             <ol class="route-legend">
               <li><b>1</b>機場</li><li><b>2</b>寄放行李</li><li><b>3</b>午餐</li><li><b>4</b>甘川文化村</li><li><b>5</b>南浦洞商圈</li><li><b>6</b>返回飯店</li>
             </ol>
-            <p>地圖可拖曳、縮放，點圖釘看地點名稱；地點位置為概略標示。若地圖無法載入，會改顯示示意圖。路線：<a href="https://www.google.com/maps/dir/Gimhae+International+Airport/Toyoko+Inn+Busan+Jungang+Station/Gamcheon+Culture+Village/Gukje+Market+Busan/Toyoko+Inn+Busan+Jungang+Station" target="_blank" rel="noreferrer">google map</a></p>
+            <p>地圖可拖曳、縮放，點圖釘看地點名稱；地點位置為概略標示。若地圖無法載入，會改顯示示意圖。路線：<a href="https://www.google.com/maps/dir/Gimhae+International+Airport/Toyoko+Inn+Busan+Station+No.1/Gamcheon+Culture+Village/Gukje+Market+Busan/Toyoko+Inn+Busan+Station+No.1" target="_blank" rel="noreferrer">google map</a></p>
           </section>`;
 
     const renderItem = ([time, title, description, details]) => `
@@ -1077,15 +1112,15 @@
           ${index === 0 ? dayOneMap : ""}
           ${index === 0 ? `
           <section class="transport" aria-label="機場到飯店交通方案">
-            <h4>機場 → 東橫 INN 釜山中央站</h4>
+            <h4>機場 → 東橫 INN 釜山站 1 號店</h4>
             <p><strong>大眾運輸參考</strong>｜轉乘兩次，車程約 50 分鐘；另預留等車、轉乘與步行時間。</p>
             <ol>
               <li>從機場站搭釜山金海輕軌，往沙上方向至<strong>沙上站（사상）</strong>。</li>
               <li>轉釜山地鐵 2 號線，往萇山方向至<strong>西面站（서면）</strong>。</li>
-              <li>轉 1 號線，往多大浦海水浴場方向至<strong>中央站（중앙）</strong>；由 17 號出口步行約 5 分鐘至飯店。</li>
+              <li>轉 1 號線至<strong>釜山站（부산역）</strong>；下車後步行約 2 分鐘至飯店。</li>
             </ol>
             <p><strong>計程車備選</strong>｜可直接前往飯店；飯店官網所列車程約 30 分鐘，實際時間依路況而定。</p>
-            <p>飯店地址：125, Jungang-daero, Jung-gu, Busan。<a href="https://www.toyoko-inn.co.kr/view/viewLink.do?page=jungangstation/homepage/CHN2/company/location" target="_blank" rel="noreferrer">飯店官方交通資訊 ↗</a></p>
+            <p>飯店地址：12, Jungang-daero 196beon-gil, Dong-gu, Busan。<a href="https://www.toyoko-inn.com/eng/search/detail/00194/" target="_blank" rel="noreferrer">飯店官方資訊 ↗</a></p>
             <p>方案尚未決定；班次、票價及飯店寄放行李安排請出發前確認。</p>
           </section>` : ""}
           ${index === 2 ? `
