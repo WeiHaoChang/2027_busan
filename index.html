@@ -311,6 +311,21 @@
     .exchange-tips { margin: 0; padding-left: 20px; font-size: 13px; }
     .exchange-tips li + li { margin-top: 10px; }
 
+    .food-area-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .food-area-tab { min-height: 42px; padding: 0 18px; border: 1px solid var(--line); border-radius: 99px; background: var(--white); color: var(--ink); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .food-area-tab[aria-pressed="true"] { border-color: var(--teal); background: var(--teal); color: white; }
+    .food-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .food-grid[hidden] { display: none; }
+    .food-category { grid-column: 1 / -1; margin: 12px 0 0; }
+    .food-card { max-width: 860px; }
+    .food-card[hidden] { display: none; }
+    .food-card h3 { margin-bottom: 14px; }
+    .food-details { margin: 0; }
+    .food-details div + div { margin-top: 12px; }
+    .food-details dt { font-size: 12px; font-weight: 800; }
+    .food-details dd { margin: 3px 0 0; color: var(--muted); font-size: 13px; }
+    .food-card .map-links { margin-top: 18px; }
+
     .day-tab {
       min-height: 74px;
       padding: 11px;
@@ -669,6 +684,7 @@
       }
       .day-tab { min-height: 62px; border-radius: 12px; text-align: center; }
       .info-list { grid-template-columns: 1fr; }
+      .food-grid { grid-template-columns: 1fr; }
       .exchange-layout { grid-template-columns: 1fr; }
       .exchange-map { position: static; }
       .exchange-map-canvas { height: 300px; }
@@ -720,6 +736,7 @@
       <button class="main-tab" id="main-tab-tax" role="tab" aria-selected="false" aria-controls="view-tax" tabindex="-1" data-view="tax">退稅須知</button>
       <button class="main-tab" id="main-tab-transport" role="tab" aria-selected="false" aria-controls="view-transport" tabindex="-1" data-view="transport">交通工具</button>
       <button class="main-tab" id="main-tab-exchange" role="tab" aria-selected="false" aria-controls="view-exchange" tabindex="-1" data-view="exchange">換匯指南</button>
+      <button class="main-tab" id="main-tab-food" role="tab" aria-selected="false" aria-controls="view-food" tabindex="-1" data-view="food">美食</button>
       <button class="main-tab" id="main-tab-stay" role="tab" aria-selected="false" aria-controls="view-stay" tabindex="-1" data-view="stay">住宿與預算</button>
     </div>
 
@@ -729,7 +746,7 @@
           <p class="section-kicker">THE SIX-DAY JOURNEY</p>
           <h2 id="itinerary-title">每天，走一小段釜山</h2>
         </div>
-        <p class="section-intro">點選日期切換行程。第一至四天依目前安排規劃，部分細節待確認；第五、六天仍為示範。</p>
+        <p class="section-intro">點選日期切換行程。第一至四天依目前安排規劃，部分細節待確認；第五天為彈性日，第六天仍為示範。</p>
       </div>
 
       <div class="itinerary-layout">
@@ -870,6 +887,259 @@
       </div>
     </section>
 
+    <section class="view" id="view-food" role="tabpanel" aria-labelledby="main-tab-food" hidden>
+      <div class="section-heading">
+        <div><p class="section-kicker">BUSAN FOOD GUIDE</p><h2>釜山美食地圖</h2></div>
+        <p class="section-intro">依照旅程區域整理店家；營業與候位資訊出發前請再確認。</p>
+      </div>
+      <div class="food-area-tabs" role="group" aria-label="選擇美食區域">
+        <button class="food-area-tab" type="button" aria-pressed="true" data-food-area="nampo">南浦洞</button>
+        <button class="food-area-tab" type="button" aria-pressed="false" data-food-area="gwangalli">廣安里</button>
+        <button class="food-area-tab" type="button" aria-pressed="false" data-food-area="seomyeon">西面</button>
+      </div>
+      <div class="food-grid" data-food-card="seomyeon" hidden>
+        <article class="plan-card food-card">
+          <h3>83 獬豸烤肉（83獬豸）</h3>
+          <dl class="food-details">
+            <div><dt>訂位／候位方式</dt><dd>僅限當日遠端候位；無法提前指定日期與時間，營業後可透過 Catchtable App 線上抽號碼牌。</dd></div>
+            <div><dt>說明</dt><dd>西面熱門烤肉店，建議先確認遠端候位狀況；候位開放時間以店家及 Catchtable 當日資訊為準。</dd></div>
+          </dl>
+          <div class="map-links">
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=83獬豸+Busan&amp;query_place_id=ChIJW3hXTn_raDUR_QuMi5u8TWo" target="_blank" rel="noreferrer">google map</a>
+            <a href="https://map.naver.com/p/search/83해치%20서면" target="_blank" rel="noreferrer">naver map</a>
+          </div>
+        </article>
+        <article class="plan-card food-card">
+          <h3>濟州家鮑魚粥（濟州家）</h3>
+          <dl class="food-details">
+            <div><dt>訂位／候位方式</dt><dd>僅限現場排隊，直接到店候位入座。</dd></div>
+            <div><dt>說明</dt><dd>西面店供應鮑魚粥等早餐餐點；尖峰時段可能需要排隊，營業時間以店家公告為準。</dd></div>
+          </dl>
+          <div class="map-links">
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=濟州家+Busan&amp;query_place_id=ChIJA7yI4HHraDURh3CsZijo5N4" target="_blank" rel="noreferrer">google map</a>
+            <a href="https://map.naver.com/p/search/제주가%20서면" target="_blank" rel="noreferrer">naver map</a>
+          </div>
+        </article>
+        <article class="plan-card food-card">
+          <h3>松亭三代豬肉湯飯（松亭三代湯飯）</h3>
+          <dl class="food-details">
+            <div><dt>訂位／候位方式</dt><dd>僅限現場排隊，直接到店候位；翻桌較快，仍請預留等候時間。</dd></div>
+            <div><dt>說明</dt><dd>西面人氣豬肉湯飯店，以營業時間長、翻桌快聞名；營業資訊請出發前確認。</dd></div>
+          </dl>
+          <div class="map-links">
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=松亭三代湯飯+Busan&amp;query_place_id=ChIJg_f70G_raDURpQVzaHgmouc" target="_blank" rel="noreferrer">google map</a>
+            <a href="https://map.naver.com/p/search/송정3대국밥%20서면" target="_blank" rel="noreferrer">naver map</a>
+          </div>
+        </article>
+        <article class="plan-card food-card">
+          <h3>山莊1988 西面本店</h3>
+          <dl class="food-details">
+            <div><dt>訂位／候位方式</dt><dd>可透過 Catchtable 線上提前訂位；可訂時段及規則以平台顯示為準。</dd></div>
+            <div><dt>說明</dt><dd>位於西面商圈的餐廳，建議先查看 Catchtable 可預約時段，並於出發前確認店家資訊。</dd></div>
+          </dl>
+          <div class="map-links">
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=山莊1988+西面本店+Busan&amp;query_place_id=ChIJgSwKp7rraDURGBTWeUPNMLA" target="_blank" rel="noreferrer">google map</a>
+            <a href="https://map.naver.com/p/search/산장1988%20서면본점" target="_blank" rel="noreferrer">naver map</a>
+          </div>
+        </article>
+        <article class="plan-card food-card">
+          <h3>釜山烤肋排</h3>
+          <dl class="food-details">
+            <div><dt>訂位／候位方式</dt><dd>僅限當日遠端候位，無法事先訂位；營業後可在 Catchtable 線上抽號並查看排隊進度。</dd></div>
+            <div><dt>說明</dt><dd>建議先透過 Catchtable 查看當日候位狀況，候位開放時間以店家及平台公告為準。</dd></div>
+          </dl>
+          <div class="map-links">
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=釜山烤肋排+Busan&amp;query_place_id=ChIJ72AI93HraDURNBhrXTwSV_w" target="_blank" rel="noreferrer">google map</a>
+            <a href="https://map.naver.com/p/search/부산%20갈비%20서면" target="_blank" rel="noreferrer">naver map</a>
+          </div>
+        </article>
+        <article class="plan-card food-card">
+          <h3>老宅邸 Old Mansion（老宅邸燒肉）</h3>
+          <dl class="food-details">
+            <div><dt>訂位／候位方式</dt><dd>可透過 Catchtable 線上預約；通常有時段、人數或預付訂金等限制，請以平台當下規則為準。</dd></div>
+            <div><dt>說明</dt><dd>西面、田浦一帶的燒肉店；預約前確認可訂時段與訂位條件，店家資訊出發前再核對。</dd></div>
+          </dl>
+          <div class="map-links">
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Old+Mansion+Seomyeon+Busan" target="_blank" rel="noreferrer">google map</a>
+            <a href="https://map.naver.com/p/search/올드맨션%20서면전포점" target="_blank" rel="noreferrer">naver map</a>
+          </div>
+        </article>
+      </div>
+      <div class="food-grid" data-food-card="nampo">
+        <article class="plan-card food-card">
+          <h3>豚笑 南浦店（톤쇼우 남포점／TONSHOW NAMPO）</h3>
+          <dl class="food-details">
+            <div><dt>訂位／候位方式</dt><dd>每日上午 10:00 起接受現場候位，11:00 起可透過 Catchtable 遠端候位；熱門時段等待可能很久，建議提早登記並以 App 即時狀況為準。</dd></div>
+            <div><dt>說明</dt><dd>南浦洞人氣炸豬排專門店，以軟嫩的里脊炸豬排聞名，也可選擇雞里肌、炸豬排三明治等。地址：부산광역시 중구 광복중앙로24번길 9 1층／9, Gwangbokjungang-ro 24beon-gil, Jung-gu, Busan；營業時間約 11:00–21:00，20:00 最後點餐，出發前請再次確認。</dd></div>
+          </dl>
+          <div class="map-links">
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=TONSHOW+Nampo+Busan+9+Gwangbokjungang-ro+24beon-gil" target="_blank" rel="noreferrer">google map</a>
+            <a href="https://map.naver.com/p/search/톤쇼우%20남포점" target="_blank" rel="noreferrer">naver map</a>
+          </div>
+        </article>
+        <article class="plan-card food-card">
+          <h3>味贊王鹽烤肉 南浦店（맛찬들왕소금구이 남포점）</h3>
+          <dl class="food-details">
+            <div><dt>訂位／候位方式</dt><dd>一般以現場候位為主；晚間及週末可能排隊，建議避開尖峰時段，預約方式請出發前向店家確認。</dd></div>
+            <div><dt>說明</dt><dd>南浦洞炭火烤肉店，以厚切熟成五花肉、豬頸肉及鹽烤方式聞名；地址為 부산광역시 중구 남포길 34（Nampo-gil 34），營業時間與店況請再次確認。</dd></div>
+          </dl>
+          <div class="map-links">
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=맛찬들왕소금구이+남포점+Busan+34+Nampo-gil" target="_blank" rel="noreferrer">google map</a>
+            <a href="https://map.naver.com/p/search/맛찬들왕소금구이%20남포점" target="_blank" rel="noreferrer">naver map</a>
+          </div>
+        </article>
+        <article class="plan-card food-card">
+          <h3>喉嚨 南浦店（목구멍 남포점）</h3>
+          <dl class="food-details">
+            <div><dt>訂位／候位方式</dt><dd>可透過 AutoReserve 等平台確認時段並預約；若平台無空位，可直接現場候位，實際規則以店家當日公告為準。</dd></div>
+            <div><dt>說明</dt><dd>南浦洞韓式烤肉店，提供現場代烤的三層肉、豬頸肉等；店內位置為 부산광역시 중구 광복로6번길 11（Gwangbok-ro 6beon-gil 11），營業時間可能變動，出發前再次確認。</dd></div>
+          </dl>
+          <div class="map-links">
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=목구멍+남포점+Busan+11+Gwangbok-ro+6beon-gil" target="_blank" rel="noreferrer">google map</a>
+            <a href="https://map.naver.com/p/search/목구멍%20남포점" target="_blank" rel="noreferrer">naver map</a>
+          </div>
+        </article>
+        <article class="plan-card food-card">
+          <h3>昇基堅果黑糖餅（승기씨앗호떡）</h3>
+          <dl class="food-details">
+            <div><dt>訂位／候位方式</dt><dd>街邊攤位，現場購買；現做等待時間可能依人潮而定。</dd></div>
+            <div><dt>說明</dt><dd>南浦洞甜點可選，位於 BIFF 廣場附近，餡料以堅果與種子聞名。攤位位置與營業時間可能移動，出發前請再次確認。</dd></div>
+          </dl>
+          <div class="map-links">
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Seunggi+Ssiat+Hotteok+Nampo-dong+Busan" target="_blank" rel="noreferrer">google map</a>
+            <a href="https://map.naver.com/p/search/승기씨앗호떡%20남포동" target="_blank" rel="noreferrer">naver map</a>
+          </div>
+        </article>
+        <article class="plan-card food-card">
+          <h3>李在模披薩（이재모피자 本店）</h3>
+          <dl class="food-details">
+            <div><dt>訂位／候位方式</dt><dd>以 Catchtable 候位登記為主，依當日分店頁面使用現場機台或 App 登記；不提供指定日期座位預約，候位方式可能調整。</dd></div>
+            <div><dt>說明</dt><dd>釜山人氣披薩店，招牌為起司披薩；本店位於光復中央路，尖峰時段常需候位。</dd></div>
+          </dl>
+          <div class="map-links">
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Lee+Jae+Mo+Pizza+Busan+Gwangbokjungang-ro+31" target="_blank" rel="noreferrer">google map</a>
+            <a href="https://map.naver.com/p/search/이재모피자%20본점" target="_blank" rel="noreferrer">naver map</a>
+          </div>
+        </article>
+      </div>
+      <div class="food-grid" data-food-card="gwangalli" hidden>
+        <h3 class="food-category">早午餐</h3>
+        <article class="plan-card food-card">
+          <h3>Your Type（유어타입）</h3>
+          <dl class="food-details">
+            <div><dt>說明</dt><dd>廣安里的早午餐咖啡廳，可選開放式三明治、咖啡與甜點；座位不多，可能需要候位。地址：부산 수영구 광남로 157 2층。</dd></div>
+          </dl>
+          <div class="map-links">
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Your+Type+157+Gwangnam-ro+Busan" target="_blank" rel="noreferrer">google map</a>
+            <a href="https://map.naver.com/p/search/유어타입%20광안본점" target="_blank" rel="noreferrer">naver map</a>
+          </div>
+        </article>
+        <article class="plan-card food-card">
+          <h3>Cafe Come and See Me（컴앤씨미）</h3>
+          <dl class="food-details">
+            <div><dt>說明</dt><dd>巷弄早午餐咖啡廳，提供早午餐盤、三明治與咖啡。地址：부산 수영구 수영로540번길 51 2층。</dd></div>
+          </dl>
+          <div class="map-links">
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Come+and+See+Me+51+Suyeong-ro+540beon-gil+Busan" target="_blank" rel="noreferrer">google map</a>
+            <a href="https://map.naver.com/p/search/컴앤씨미%20광안리" target="_blank" rel="noreferrer">naver map</a>
+          </div>
+        </article>
+        <article class="plan-card food-card">
+          <h3>Working Holiday（워킹홀리데이）</h3>
+          <dl class="food-details">
+            <div><dt>說明</dt><dd>廣安里海邊的景觀早午餐咖啡廳，可欣賞廣安大橋。地址：부산 수영구 광안해변로 235 3층。</dd></div>
+          </dl>
+          <div class="map-links">
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Working+Holiday+235+Gwanganhaebyeon-ro+Busan" target="_blank" rel="noreferrer">google map</a>
+            <a href="https://map.naver.com/p/search/워킹홀리데이%20광안리" target="_blank" rel="noreferrer">naver map</a>
+          </div>
+        </article>
+        <h3 class="food-category">貝果、麵包、咖啡</h3>
+        <article class="plan-card food-card">
+          <h3>All Sunday Bagel 廣安店（올선데이 광안점）</h3>
+          <dl class="food-details">
+            <div><dt>說明</dt><dd>廣安里海邊附近的貝果店，適合外帶或搭配咖啡休息。地址：부산 수영구 광안로61번길 28。</dd></div>
+          </dl>
+          <div class="map-links">
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=All+Sunday+Gwangan+28+Gwangan-ro+61beon-gil+Busan" target="_blank" rel="noreferrer">google map</a>
+            <a href="https://map.naver.com/p/search/올선데이%20광안점" target="_blank" rel="noreferrer">naver map</a>
+          </div>
+        </article>
+        <article class="plan-card food-card">
+          <h3>La feuille 廣安店（라푀유 광안점）</h3>
+          <dl class="food-details">
+            <div><dt>說明</dt><dd>面向廣安里海邊的麵包咖啡廳，適合邊喝咖啡邊看海。地址：부산 수영구 광안해변로 243-1。</dd></div>
+          </dl>
+          <div class="map-links">
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=La+Feuille+243-1+Gwanganhaebyeon-ro+Busan" target="_blank" rel="noreferrer">google map</a>
+            <a href="https://map.naver.com/p/search/라푀유%20광안점" target="_blank" rel="noreferrer">naver map</a>
+          </div>
+        </article>
+        <article class="plan-card food-card">
+          <h3>CAFE BYUL BED（별침대）</h3>
+          <dl class="food-details">
+            <div><dt>說明</dt><dd>Hotel 1 的海景咖啡廳，地址：부산 수영구 광안해변로 203；收費及營業資訊請先向店家確認。</dd></div>
+          </dl>
+          <div class="map-links">
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Cafe+Byul+Bed+203+Gwanganhaebyeon-ro+Busan" target="_blank" rel="noreferrer">google map</a>
+            <a href="https://map.naver.com/p/search/별침대%20광안리" target="_blank" rel="noreferrer">naver map</a>
+          </div>
+        </article>
+        <h3 class="food-category">鹹食</h3>
+        <article class="plan-card food-card">
+          <h3>Fujuin 廣安店（푸주인 광안점）</h3>
+          <dl class="food-details">
+            <div><dt>說明</dt><dd>韓式烤肉店，供應烤豬肉與鍋飯；地址：부산 수영구 광안로 15-1 1층。</dd></div>
+          </dl>
+          <div class="map-links">
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Fujuin+Gwangan+15-1+Gwangan-ro+Busan" target="_blank" rel="noreferrer">google map</a>
+            <a href="https://map.naver.com/p/search/푸주인%20광안점" target="_blank" rel="noreferrer">naver map</a>
+          </div>
+        </article>
+        <article class="plan-card food-card">
+          <h3>83 獬豸烤肉 廣安里店（83해치 광안리점）</h3>
+          <dl class="food-details">
+            <div><dt>說明</dt><dd>韓式烤肉店，與西面店為不同分店；地址：부산 수영구 민락본동로19번길 59 1층。訂位與候位方式請以店家當日資訊為準。</dd></div>
+          </dl>
+          <div class="map-links">
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=83해치+광안리점+59+Millakbondong-ro+19beon-gil+Busan" target="_blank" rel="noreferrer">google map</a>
+            <a href="https://map.naver.com/p/search/83해치%20광안리점" target="_blank" rel="noreferrer">naver map</a>
+          </div>
+        </article>
+        <article class="plan-card food-card">
+          <h3>水邊最高豬肉湯飯（수변최고돼지국밥 민락본점）</h3>
+          <dl class="food-details">
+            <div><dt>訂位／候位方式</dt><dd>可現場排隊或用 Tabling App 遠端候位；前方剩少量候位時須到店輸入確認碼，詳細依 App 指示。</dd></div>
+            <div><dt>說明</dt><dd>民樂本店 24 小時營業，以豬肉湯飯與豬頸肉湯飯聞名；用餐尖峰候位可能較長。</dd></div>
+          </dl>
+          <div class="map-links">
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Subyeon+Choego+Dwaeji+Gukbap+Millak+Main+Busan" target="_blank" rel="noreferrer">google map</a>
+            <a href="https://map.naver.com/p/search/수변최고돼지국밥%20민락본점" target="_blank" rel="noreferrer">naver map</a>
+          </div>
+        </article>
+        <article class="plan-card food-card">
+          <h3>Nasari Sigdang 廣安店（나사리식당 광안점）</h3>
+          <dl class="food-details">
+            <div><dt>說明</dt><dd>海景餐廳，以海鮮刀削麵與海鮮煎餅聞名。地址：부산 수영구 광안로61번길 60 3층。</dd></div>
+          </dl>
+          <div class="map-links">
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Nasari+Sigdang+60+Gwangan-ro+61beon-gil+Busan" target="_blank" rel="noreferrer">google map</a>
+            <a href="https://map.naver.com/p/search/나사리식당%20광안점" target="_blank" rel="noreferrer">naver map</a>
+          </div>
+        </article>
+        <article class="plan-card food-card">
+          <h3>豚笑 廣安店（톤쇼우 광안점）</h3>
+          <dl class="food-details">
+            <div><dt>說明</dt><dd>人氣炸豬排店，熱門時段可能需要長時間候位；請查看 Catchtable 當日候位資訊。</dd></div>
+          </dl>
+          <div class="map-links">
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Tonshou+Gwangan+13+Gwanganhaebyeon-ro+279beon-gil+Busan" target="_blank" rel="noreferrer">google map</a>
+            <a href="https://map.naver.com/p/search/톤쇼우%20광안점" target="_blank" rel="noreferrer">naver map</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <section class="view planning" id="view-stay" role="tabpanel" aria-labelledby="main-tab-stay" aria-label="住宿與預算建議" hidden>
       <div class="plan-card">
         <p class="section-kicker">STAY SOMEWHERE CENTRAL</p>
@@ -881,6 +1151,7 @@
       <div class="plan-card wide">
         <p class="section-kicker">TOYOKO INN BUSAN STATION NO.1</p>
         <h3>東橫 INN 釜山站 1 號店</h3>
+        <p>東橫 INN 釜山站 1 號店／TOYOKO INN BUSAN STATION NO.1／토요코인 부산역 1호점<br>釜山廣域市 東區 中央大路196番街 12／12, Jungang-daero 196beon-gil, Dong-gu, Busan, South Korea／부산광역시 동구 중앙대로196번길 12</p>
         <ul class="hotel-benefits">
           <li><strong>交通便利</strong>：步行約 2 分鐘可到釜山地鐵 1 號線釜山站，鄰近 KTX 釜山站，適合以地鐵為主要交通工具的自由行旅客。</li>
           <li><strong>免費早餐</strong>：提供免費自助早餐（06:30–09:00），有韓式料理及多種餐點，出門前可先吃飽。</li>
@@ -893,12 +1164,11 @@
             <tr><th>房型</th><th>訂單編號</th><th>價格（韓元）</th></tr>
           </thead>
           <tbody>
-            <tr><td>1 雙人床</td><td>5715617</td><td>₩167,450</td></tr>
-            <tr><td>2 單人床</td><td>5715616</td><td>₩192,850</td></tr>
-            <tr><td>單人間</td><td>5729280</td><td>₩133,450</td></tr>
+            <tr><td>1 雙人床</td><td>5715617 CHANG WEIHAO</td><td>₩159,080</td></tr>
+            <tr><td>2 單人床</td><td>5715616 HONG WANXUAN</td><td>₩203,000</td></tr>
+            <tr><td>單人間</td><td>5729280 LIN JIAHAO</td><td>₩133,450</td></tr>
           </tbody>
         </table>
-        <div class="tip"><strong>費用提醒</strong>　房間配置與人數不同，住宿金額由同行人數均分。</div>
         <div class="map-links">
           <a href="https://www.google.com/maps/search/?api=1&amp;query=Toyoko%20Inn%20Busan%20Station%20No.1%2C%2012%20Jungang-daero%20196beon-gil%2C%20Dong-gu%2C%20Busan" target="_blank" rel="noreferrer">google map</a>
           <a href="https://map.naver.com/p/search/토요코인호텔%20부산역1점" target="_blank" rel="noreferrer">naver map</a>
@@ -915,7 +1185,7 @@
     </section>
 
     <footer class="footer">
-      <span>第五、六天為示範行程；營業時間、班次與票價請出發前再次確認。</span>
+      <span>第五天為彈性日，第六天為示範行程；營業時間、班次與票價請出發前再次確認。</span>
       <a href="https://www.visitbusan.net/" target="_blank" rel="noreferrer">釜山觀光官方網站 ↗</a>
     </footer>
   </main>
@@ -925,12 +1195,26 @@
       {
         title: "抵達釜山・甘川與南浦", theme: "2027 年 1 月 29 日（五）｜先寄放行李，再到甘川文化村與南浦洞散步。",
         label: "DAY 01 · ARRIVAL", art: "先把步調<br>放慢一點", en: "ARRIVE & SETTLE IN", tip: "甘川文化村有不少階梯與坡道，建議穿好走的鞋。南浦洞、光復路與 BIFF 廣場彼此很近，可以步行串起來；營業時間請出發前再確認。",
-        items: [["08:00", "台中機場起飛", "出發前往釜山；起飛時間為台灣當地時間。"], ["11:15", "抵達釜山金海國際機場", "入境、領取行李、購買交通卡。"], ["12:30–13:30", "前往飯店寄放行李", "東橫 INN 釜山站 1 號店，先放行李再出發。"], ["13:30–14:30", "午餐", "可在釜山站、南浦洞附近吃飯，選擇多，也方便接續行程。"], ["14:30–17:00", "甘川文化村", "參觀彩色山城、小王子地標、藝術巷弄，找咖啡廳休息。甘川文化村有不少階梯與坡道，建議穿好走的鞋。"], ["17:30–20:30", "南浦洞、光復路、BIFF 廣場", "逛街、吃晚餐、買伴手禮。這幾個地方彼此很近，可以步行串起來。", [["16:30–17:30", "國際市場", "先逛傳統市場、服飾和小物。市場一般約 09:00–20:00，但不少店家會在傍晚提早休息，所以放第一站最保險。"], ["17:30–18:00", "BIFF 廣場", "吃種子糖餅、魚板，看看電影節手印。街道本身全天可走，但小吃攤通常約 10:00–22:00，傍晚去很適合。"], ["18:00–19:15", "光復路商店街", "逛服飾、鞋店、美妝和品牌店。商店街多數店家約 10:00–21:00，這時候還有時間購物，不會太晚。"], ["19:30–21:00", "富平罐頭夜市場", "最後來吃夜市小吃當晚餐。夜市攤位約 19:30 開始營業，官方旅遊資訊列出的時間約為 19:30–23:30。"]]], ["20:30 以後", "返回飯店入住", "回東橫 INN 釜山站 1 號店休息。"]]
+        items: [["08:00", "台中機場起飛", "固定起飛時間；起飛後直接前往釜山。"], ["11:15", "抵達釜山金海國際機場", "固定抵達時間。入境、領取行李、購買交通卡後再前往飯店，交通及入境耗時彈性調整。"], ["抵達後", "飯店寄放行李", "先把行李放在東橫 INN 釜山站 1 號店，再輕裝出門；沒有拍照攤或購物需求就可以直接前往午餐。"], ["午餐", "Yeongdong Milmyeon & Dwaeji Gukbap", "釜山站附近隨興吃冷麵與豬肉湯飯，之後再搭 Uber 前往甘川文化村。司機可搜尋店名或韓文地址。<br><a href=\"https://www.google.com/maps/search/?api=1&amp;query=Yeongdong+Milmyeon+and+Dwaeji+Gukbap+Busan\" target=\"_blank\" rel=\"noreferrer\">google map</a>　<a href=\"https://map.naver.com/p/search/영동밀면%20돼지국밥\" target=\"_blank\" rel=\"noreferrer\">naver map</a>"], ["下午", "甘川文化村", "慢慢逛彩色山城、小王子地標與藝術巷弄，也可以在咖啡廳休息。路上坡道較多，累了就縮短路線，不必排滿。"], ["傍晚起", "南浦洞、光復路、BIFF 廣場", "這一帶適合步行串聯，依當日體力、人潮與店家營業狀況自由選擇，不必照固定順序走完。", [["彈性安排", "國際市場", "可以逛服飾、服飾小物或先逛市場；少逛幾攤也沒關係。市場一般約 09:00–20:00，但部分店家傍晚提早休息。"], ["甜點／小吃", "BIFF 廣場", "吃昇基堅果黑糖餅、魚板或其他當天想吃的小吃；街道全天可走，小吃攤通常傍晚營業。"], ["逛街", "光復路商店街", "衣物、鞋、美妝與品牌店可以挑感興趣的逛；累了就先休息，不必從頭逛到尾。"], ["晚餐", "李在模披薩 本店（이재모피자 본점）", "晚餐選定南浦洞本店，以起司披薩為主；尖峰時段常需候位，可用 Catchtable 先登記，候位方式以當日為準。<br><a href=\"https://www.google.com/maps/search/?api=1&amp;query=Lee+Jae+Mo+Pizza+Busan+Gwangbokjungang-ro+31\" target=\"_blank\" rel=\"noreferrer\">google map</a>　<a href=\"https://map.naver.com/p/search/이재모피자%20본점\" target=\"_blank\" rel=\"noreferrer\">naver map</a>"], ["如果還想吃夜市", "富平罐頭夜市場", "晚餐後若有餘裕再走走吃小吃；攤位通常傍晚開始營業，肚子餓或累了都可以直接略過。"], ["時間與體力允許", "樂天超市・光復店", "可在光復路附近順路採買伴手禮與零食；官方參考營業時間約 10:30–23:00，週日休市規則可能變動，出發前請再確認。<br><a href=\"https://www.google.com/maps/search/?api=1&amp;query=Lotte+Mart+Gwangbok+Busan+2+Jungang-daero\" target=\"_blank\" rel=\"noreferrer\">google map</a>　<a href=\"https://map.naver.com/p/search/롯데마트%20광복점\" target=\"_blank\" rel=\"noreferrer\">naver map</a>"]]], ["晚上", "返回飯店", "依當日累不累決定搭計程車、Uber 或地鐵回東橫 INN 釜山站 1 號店休息。"]]
       },
       {
-        title: "影島藝術・大橋與廣安里夜景", theme: "2027 年 1 月 30 日（六）｜上午看展，下午看開橋，晚上欣賞無人機燈光秀。除活動場次外，以下時間為建議時段。",
-        label: "DAY 02 · ART & LIGHTS", art: "藝術與海<br>點亮夜空", en: "ART & LIGHTS", tip: "開橋及燈光秀可能因天候或其他因素異動，出發前與當天請確認官方公告；若因天候取消，21:00 場也可能受影響。廣安里海邊夜晚較冷，記得防風保暖。<br><a href=\"https://www.gwangallimdrone.co.kr/en/notice\" target=\"_blank\" rel=\"noreferrer\">無人機燈光秀官方公告 ↗</a>",
-        items: [["10:00–11:30", "ARTE MUSEUM BUSAN", "參觀美術館，預計停留約 1.5 小時，11:30 左右離開；開館時間與門票資訊請出發前確認。"], ["11:30–13:30", "午餐", "餐廳尚未決定，自行尋找適合的餐廳；預留用餐及搭計程車前往影島大橋的時間。"], ["13:30–14:00", "抵達影島大橋附近", "提前抵達，找適合觀賞開橋的位置，預留拍照及步行時間。"], ["14:00", "影島大橋開橋", "觀賞開橋，實際安排以當天公告為準；結束後搭計程車前往廣安里，預計 14:30–15:00 抵達，依路況調整。"], ["15:00–17:00", "廣安里散步、小店與咖啡廳", "廣安里不只是海邊景點，也有不少特色咖啡廳、文創小店及生活選物店；看到喜歡的再進去，不需要把店家排滿。", [["15:00–16:00", "小店、文創選物", "可在廣安站周邊與廣南路巷弄逛文具、明信片、飾品、生活用品與伴手禮；可用 Naver Map 搜尋「광안리 소품샵」（小物店）、「광안리 문구점」（文具店）、「광안리 편집샵」（選物店），當天挑幾間順路的即可。"], ["16:00–17:00", "特色咖啡廳", "海景咖啡廳、甜點店或特色茶飲店，可坐著欣賞廣安大橋，享受悠閒的下午。"]]], ["17:00–17:40", "廣安里海邊散步", "沿廣安里海水浴場散步、拍攝廣安大橋與海景，視天氣及日落時間安排拍照。"], ["17:40–18:20", "小吃、簡單墊胃", "表演前不安排正式晚餐，先買魚板、糖餅、炸物等方便拿著走的小吃。"], ["18:20–18:40", "尋找觀賞位置", "提前前往海邊找適合觀賞無人機秀的位置，預留人潮及步行時間；廣安里週六晚上人潮較多。"], ["19:00", "廣安里無人機燈光秀", "觀賞無人機與廣安大橋夜景；場次與是否因天氣取消，以官方公告為準。"], ["19:15–19:45", "表演後拍照", "海邊拍照、欣賞廣安大橋夜景，慢慢散步。"], ["19:45–21:00", "正式晚餐", "表演結束後再用餐，晚餐類型與餐廳保留彈性，不需要為了表演壓縮用餐時間。"], ["21:00 起", "搭地鐵返回東橫 INN 釜山站 1 號店", "廣安站（광안역）→ 地鐵 2 號線 → 西面站（서면역）→ 轉 1 號線 → 釜山站（부산역）；含步行、等車與轉乘約需 45–60 分鐘，出發前確認末班車時間。"]]
+        title: "影島藝術・廣安里海景", theme: "2027 年 1 月 30 日（六）｜看展後搭車到廣安里，隨心逛小店、看海與欣賞燈光秀。",
+        label: "DAY 02 · ART & LIGHTS", art: "藝術與海<br>點亮夜空", en: "ART & LIGHTS", tip: "此路線看展後直接前往廣安里，不再安排影島大橋開橋。燈光秀場次及天候可能異動，請於出發前與當天確認官方公告；海邊夜晚較冷，記得防風保暖。<br><a href=\"https://www.gwangallimdrone.co.kr/en/notice\" target=\"_blank\" rel=\"noreferrer\">無人機燈光秀官方公告 ↗</a>",
+        items: [
+          ["10:00", "ARTE MUSEUM BUSAN", "依興趣慢慢參觀，開館時間與門票資訊請出發前確認。"],
+          ["看展後", "Uber 前往廣安里", "從美術館直接搭 Uber 到廣安里海水浴場，粗估車程約 25分鐘、每車約 ₩18,000。"],
+          ["隨心安排", "廣安里午餐、散步與小店", "午餐可從美食分頁選擇，沿海散步或挑喜歡的小店與咖啡廳，不必全部走完。", [
+            ["文創小物", "ORANGE bADA（오랜지바다）", "海邊的在地文創及伴手禮小店。<br><a href=\"https://www.google.com/maps/search/?api=1&amp;query=Orange+Bada+245-1+Gwanganhaebyeon-ro+Busan\" target=\"_blank\" rel=\"noreferrer\">google map</a>　<a href=\"https://map.naver.com/p/search/오랜지바다%20광안리\" target=\"_blank\" rel=\"noreferrer\">naver map</a>"],
+            ["生活選物", "panier 廣安店（파니에 광안점）", "看看飾品、包包與生活小物。<br><a href=\"https://www.google.com/maps/search/?api=1&amp;query=Panier+Gwangan+41+Gwangan-ro+Busan\" target=\"_blank\" rel=\"noreferrer\">google map</a>　<a href=\"https://map.naver.com/p/search/파니에%20광안점\" target=\"_blank\" rel=\"noreferrer\">naver map</a>"],
+            ["海景市集", "Millac the Market（밀락더마켓）", "結合餐飲、選物與海景的複合空間。<br><a href=\"https://www.google.com/maps/search/?api=1&amp;query=Millac+the+Market+56+Millaksubyeon-ro+17beon-gil+Busan\" target=\"_blank\" rel=\"noreferrer\">google map</a>　<a href=\"https://map.naver.com/p/search/밀락더마켓\" target=\"_blank\" rel=\"noreferrer\">naver map</a>"],
+            ["香氛選物", "SCENTICA Gwangan（센티카 광안）", "香水與生活香氛選物店。<br><a href=\"https://www.google.com/maps/search/?api=1&amp;query=SCENTICA+Gwangan+25+Gwangan-ro+Busan\" target=\"_blank\" rel=\"noreferrer\">google map</a>　<a href=\"https://map.naver.com/p/search/센티카%20광안\" target=\"_blank\" rel=\"noreferrer\">naver map</a>"],
+            ["休息一下", "特色咖啡廳", "想休息時再挑海景咖啡廳，店家可參考廣安里美食分頁。"]
+          ]],
+          ["表演前", "小吃與尋找觀賞位置", "若餓了先簡單墊胃，並視人潮提前到海邊找位置。"],
+          ["19:00", "廣安里無人機燈光秀", "原規劃觀賞場次；2027 年當日場次及是否因天氣取消，須以官方公告確認。"],
+          ["表演後", "晚餐與夜景", "看完表演再從廣安里美食分頁挑選晚餐，或在海邊散步拍照。"],
+          ["回程", "搭地鐵返回東橫 INN 釜山站 1 號店", "廣安站（광안역）→ 地鐵 2 號線 → 西面站（서면역）→ 轉 1 號線 → 釜山站（부산역）；含步行、等車與轉乘約需 45–60 分鐘，出發前確認末班車時間。"]
+        ]
       },
       {
         title: "慶州一日遊・換住西面", theme: "2027 年 1 月 31 日（日）｜從釜山前往慶州一日遊，當晚改住西面 Airbnb。",
@@ -938,14 +1222,21 @@
         items: [["出發前", "東橫 INN 退房・寄放行李", "計畫退房後先將行李寄放在飯店，寄放安排待向飯店確認。"], ["白天", "慶州一日遊", "景點、餐食與交通方式待評估；出發及返回時間尚未決定。"], ["回程", "回東橫 INN 取行李", "回釜山後到飯店領取寄放的行李；領取時間待確認。"], ["取行李後", "入住西面 Airbnb", "1/31 開始入住，預計住到 2/3；入住時間與前往方式待確認。"]]
       },
       {
-        title: "斜坡滑車・東釜山購物", theme: "2027 年 2 月 1 日（一）｜安排 Skyline Luge Busan 與樂天 Premium Outlets 東釜山店。",
-        label: "DAY 04 · LUGE & SHOPPING", art: "迎著海風<br>玩樂購物", en: "LUGE & SHOPPING", tip: "滑車與 Outlet 的開放時間、交通、餐食和停留時間待確認；滑車可能受天候影響，出發前請查詢官方資訊。",
-        items: [["時間待定", "Skyline Luge Busan", "體驗斜坡滑車；入場時間與票券待確認。"], ["時間待定", "樂天 Premium Outlets 東釜山店", "逛街購物、用餐；停留時間與餐廳待決定。"], ["晚上", "返回西面 Airbnb", "繼續入住西面 Airbnb，返回方式待確認。"]]
+        title: "膠囊列車・滑車與東釜山購物", theme: "2027 年 2 月 1 日（一）｜西面出發，搭膠囊列車到青沙浦，再玩滑車、逛 Outlet；車票尚未預訂。",
+        label: "DAY 04 · COAST & LUGE", art: "搭著海景<br>一路玩到東釜山", en: "COAST, LUGE & SHOPPING", tip: "膠囊列車請選「尾浦出發、青沙浦抵達」單程，尚未訂票；預訂後依入場時段調整出門時間。入場後仍可能排隊。滑車遇強風、大雨或雷電可能暫停，營業時間、票券及交通請出發前確認。<br><a href=\"https://www.bluelinepark.com/\" target=\"_blank\" rel=\"noreferrer\">膠囊列車官方網站 ↗</a>　<a href=\"https://busan.skylineluge.kr/en/visiting-us/faqs/\" target=\"_blank\" rel=\"noreferrer\">滑車官方資訊 ↗</a>",
+        items: [
+          ["出發", "西面出發・前往尾浦站", "從西面站搭地鐵 2 號線往萇山方向至中洞站（중동역），由 7 號出口步行約 15 分鐘至尾浦站；依 Airbnb 位置及車票入場時段預留交通緩衝。<br><a href=\"https://www.google.com/maps/search/?api=1&amp;query=Haeundae+Blueline+Park+Mipo+Station+Busan\" target=\"_blank\" rel=\"noreferrer\">google map</a>　<a href=\"https://map.naver.com/p/search/해운대블루라인파크%20미포정거장\" target=\"_blank\" rel=\"noreferrer\">naver map</a>"],
+          ["車票待預訂", "膠囊列車・尾浦 → 青沙浦", "單程車程約 30 分鐘，另預留排隊及下車時間。請選 Sky Capsule，不是海岸列車；訂票後以實際入場時段為準。<br><a href=\"https://www.google.com/maps/search/?api=1&amp;query=Haeundae+Blueline+Park+Cheongsapo+Station+Busan\" target=\"_blank\" rel=\"noreferrer\">google map</a>　<a href=\"https://map.naver.com/p/search/해운대블루라인파크%20청사포정거장\" target=\"_blank\" rel=\"noreferrer\">naver map</a>"],
+          ["下車後", "Uber 前往 Skyline Luge Busan", "從青沙浦站出來後用 Uber 叫車，確認實際上車地點及車資；預留等車與路況時間，抵達時間可能變動。"],
+          ["彈性遊玩", "Skyline Luge Busan", "體驗斜坡滑車，預留購票、領安全帽與排隊時間；票券及遊玩次數待決定。官方目前說明每趟滑車與纜椅約 15–20 分鐘，實際視現場而定。<br><a href=\"https://www.google.com/maps/search/?api=1&amp;query=Skyline+Luge+Busan+205+Gijanghaean-ro\" target=\"_blank\" rel=\"noreferrer\">google map</a>　<a href=\"https://map.naver.com/p/search/스카이라인루지%20부산\" target=\"_blank\" rel=\"noreferrer\">naver map</a>"],
+          ["購物與午餐", "樂天 Premium Outlets 東釜山店", "從滑車場前往 Outlet，可步行或依當天天氣與體力叫車，出發前以地圖確認步行路線。逛街並彈性安排午餐，也可先在青沙浦用餐。<br><a href=\"https://www.google.com/maps/search/?api=1&amp;query=Lotte+Premium+Outlets+Dongbusan+Busan\" target=\"_blank\" rel=\"noreferrer\">google map</a>　<a href=\"https://map.naver.com/p/search/롯데프리미엄아울렛%20동부산점\" target=\"_blank\" rel=\"noreferrer\">naver map</a>"],
+          ["回程", "返回西面 Airbnb", "可用 Uber／計程車直接回住宿處；或步行至東海線奧西里亞站（오시리아역），搭往釜田方向至 BEXCO 站（벡스코역），轉地鐵 2 號線往梁山方向至西面站。請先確認步行路線、班距及末班車，實際時間依候車與住宿位置而定。"]
+        ]
       },
       {
-        title: "機張・廣安里夜色", theme: "2027 年 2 月 2 日（二）｜寺院與海岸各留一段時間，晚上用廣安大橋收尾。",
-        label: "DAY 05 · EAST COAST", art: "從寺院到<br>海邊夜色", en: "TEMPLE TO CITY LIGHTS", tip: "機張景點較分散，建議先看公車班距；想減少轉乘可安排計程車接駁。",
-        items: [["上午", "海東龍宮寺", "一早出發避開人潮，沿海岸步道參觀寺院。"], ["中午", "機張市場・海鮮午餐", "品嚐當季海鮮，出發前確認店家營業狀況。"], ["下午", "移動至廣安里", "回市區後沿廣安里海水浴場散步，找咖啡館看海。"], ["晚上", "廣安大橋夜景", "在海邊用晚餐，欣賞亮燈後的海景，再返回西面。"]]
+        title: "彈性日・自由安排", theme: "2027 年 2 月 2 日（二）｜不預排行程，當天自由安排。",
+        label: "DAY 05 · FREE DAY", art: "留白一天<br>隨心而行", en: "A DAY TO YOURSELF", tip: "景點、餐食與交通都不預先安排，依當天心情決定。",
+        items: []
       },
       {
         title: "慢早餐・帶著回憶返程", theme: "2027 年 2 月 3 日（三）｜最後一天不塞景點，留時間吃早餐、整理行李與前往機場。",
@@ -1008,6 +1299,18 @@
         const next = (index + (event.key === "ArrowRight" ? 1 : -1) + mainTabs.length) % mainTabs.length;
         mainTabs[next].focus();
         mainTabs[next].click();
+      });
+    });
+
+    document.querySelectorAll("[data-food-area]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const area = button.dataset.foodArea;
+        document.querySelectorAll("[data-food-area]").forEach((tab) => {
+          tab.setAttribute("aria-pressed", String(tab === button));
+        });
+        document.querySelectorAll("[data-food-card]").forEach((card) => {
+          card.hidden = card.dataset.foodCard !== area;
+        });
       });
     });
 
@@ -1084,7 +1387,7 @@
               <section class="sub-route-map" aria-label="南浦洞商圈迷你地圖" hidden>
                 <h5>南浦洞商圈步行路線</h5>
                 <div class="sub-route-map-canvas"></div>
-                <p>節點位置為概略標示：國際市場、BIFF 廣場、光復路商店街、富平罐頭夜市場。</p>
+                <p>節點位置為概略標示：國際市場、BIFF 廣場、光復路商店街、李在模披薩本店；富平罐頭夜市場為晚餐後有餘裕再選。</p>
               </section>` : ""}` : ""}</div></li>`;
 
     const renderDay = (index) => {
@@ -1098,9 +1401,10 @@
           <span class="art-label">${day.label}</span>
           <div class="art-title">${day.art}<small>${day.en}</small></div>
           <div class="day-summary">
+            ${day.items.length ? `
             <strong>${day.items.length} 個主要行程節點</strong>
             <span>起點：${firstStop}</span>
-            <span>終點：${lastStop}</span>
+            <span>終點：${lastStop}</span>` : "<strong>不排行程・自由安排</strong>"}
           </div>
         </aside>
         <div class="day-content">
@@ -1108,7 +1412,7 @@
             <div><span class="day-number">DAY ${dayNumber} / 06</span><h3>${day.title}</h3></div>
           </div>
           <p class="day-theme">${day.theme}</p>
-          <ol class="schedule">${day.items.map(renderItem).join("")}</ol>
+          ${day.items.length ? `<ol class="schedule">${day.items.map(renderItem).join("")}</ol>` : ""}
           ${index === 0 ? dayOneMap : ""}
           ${index === 0 ? `
           <section class="transport" aria-label="機場到飯店交通方案">
@@ -1204,7 +1508,8 @@
           { n: 1, name: "國際市場", latLng: [35.1017, 129.0271] },
           { n: 2, name: "BIFF 廣場", latLng: [35.0988, 129.0296] },
           { n: 3, name: "光復路商店街", latLng: [35.0985, 129.0322] },
-          { n: 4, name: "富平罐頭夜市場", latLng: [35.1010, 129.0318] }
+          { n: 4, name: "李在模披薩本店", latLng: [35.0994, 129.0308] },
+          { n: 5, name: "富平罐頭夜市場（選配）", latLng: [35.1010, 129.0318] }
         ];
         const route = stops.map((stop) => stop.latLng);
         L.polyline(route, { color: "#eb795f", weight: 3, dashArray: "6 8" }).addTo(nampoMap);
