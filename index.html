@@ -326,6 +326,19 @@
     .food-details dd { margin: 3px 0 0; color: var(--muted); font-size: 13px; }
     .food-card .map-links { margin-top: 18px; }
 
+    .shopping-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .shopping-card { height: 100%; }
+    .shopping-card h3 { margin-bottom: 5px; }
+    .shopping-card > p { margin: 0 0 12px; color: var(--muted); font-size: 12px; }
+    .shopping-stop { padding: 13px 0; border-top: 1px solid var(--line); }
+    .shopping-stop h4 { margin: 0 0 4px; font-size: 14px; }
+    .shopping-stop p { margin: 4px 0; color: var(--muted); font-size: 12px; }
+    .shopping-stop .map-links { margin-top: 8px; }
+    .shopping-notes { margin-top: 18px; }
+    .shopping-notes ol { margin: 0; padding-left: 20px; font-size: 13px; }
+    .shopping-notes li + li { margin-top: 10px; }
+    .shopping-notes p { margin: 8px 0 0; color: var(--muted); font-size: 11px; }
+
     .day-tab {
       min-height: 74px;
       padding: 11px;
@@ -685,6 +698,7 @@
       .day-tab { min-height: 62px; border-radius: 12px; text-align: center; }
       .info-list { grid-template-columns: 1fr; }
       .food-grid { grid-template-columns: 1fr; }
+      .shopping-grid { grid-template-columns: 1fr; }
       .exchange-layout { grid-template-columns: 1fr; }
       .exchange-map { position: static; }
       .exchange-map-canvas { height: 300px; }
@@ -737,6 +751,7 @@
       <button class="main-tab" id="main-tab-transport" role="tab" aria-selected="false" aria-controls="view-transport" tabindex="-1" data-view="transport">交通工具</button>
       <button class="main-tab" id="main-tab-exchange" role="tab" aria-selected="false" aria-controls="view-exchange" tabindex="-1" data-view="exchange">換匯指南</button>
       <button class="main-tab" id="main-tab-food" role="tab" aria-selected="false" aria-controls="view-food" tabindex="-1" data-view="food">美食</button>
+      <button class="main-tab" id="main-tab-shopping" role="tab" aria-selected="false" aria-controls="view-shopping" tabindex="-1" data-view="shopping">購物行程</button>
       <button class="main-tab" id="main-tab-stay" role="tab" aria-selected="false" aria-controls="view-stay" tabindex="-1" data-view="stay">住宿與預算</button>
     </div>
 
@@ -1137,6 +1152,102 @@
             <a href="https://map.naver.com/p/search/톤쇼우%20광안점" target="_blank" rel="noreferrer">naver map</a>
           </div>
         </article>
+      </div>
+    </section>
+
+    <section class="view" id="view-shopping" role="tabpanel" aria-labelledby="main-tab-shopping" hidden>
+      <div class="section-heading">
+        <div><p class="section-kicker">SHOP ALONG THE WAY</p><h2>順路逛街・採買清單</h2></div>
+        <p class="section-intro">依照南浦洞、Centum City、東釜山與西面既定行程挑選，不必為購物特地跑遠；店舖與營業資訊請出發前確認。</p>
+      </div>
+
+      <div class="shopping-grid">
+        <article class="plan-card shopping-card">
+          <h3>南浦洞｜DAY 01 傍晚</h3>
+          <p>已安排南浦洞、光復路與 BIFF 廣場，商場和超市可看體力順路加入。</p>
+          <div class="shopping-stop">
+            <h4>樂天百貨・光復店</h4>
+            <p>品牌與專櫃集中，適合想一次挑選服飾、鞋包與美妝的人。</p>
+            <div class="map-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Lotte+Department+Store+Gwangbok+Busan" target="_blank" rel="noreferrer">google map</a><a href="https://map.naver.com/p/search/롯데백화점%20광복점%20부산" target="_blank" rel="noreferrer">naver map</a></div>
+          </div>
+          <div class="shopping-stop">
+            <h4>樂天超市・光復店</h4>
+            <p>就在百貨附近，可順便買零食與伴手禮；營業時間及公休日以店家公告為準。</p>
+            <div class="map-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Lotte+Mart+Gwangbok+Busan" target="_blank" rel="noreferrer">google map</a><a href="https://map.naver.com/p/search/롯데마트%20광복점%20부산" target="_blank" rel="noreferrer">naver map</a></div>
+          </div>
+          <div class="shopping-stop">
+            <h4>南浦洞地下道商街</h4>
+            <p>平價服飾選擇多，適合逛街途中短暫挖寶；店家品質與版型不一，購買前逐件檢查。</p>
+            <div class="map-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Nampo-dong+Underground+Shopping+Center+Busan" target="_blank" rel="noreferrer">google map</a><a href="https://map.naver.com/p/search/남포동%20지하도상가%20부산" target="_blank" rel="noreferrer">naver map</a></div>
+          </div>
+        </article>
+
+        <article class="plan-card shopping-card">
+          <h3>Centum City｜DAY 02 看展後選配</h3>
+          <p>ARTE MUSEUM 行程就在這一帶；若看展後時間充裕，可先逛百貨再前往廣安里，不必另外安排遠程移動。</p>
+          <div class="shopping-stop">
+            <h4>新世界百貨・Centum City 店</h4>
+            <p>品牌與韓國設計師專櫃選擇多；館內 Spa Land 可作為逛累後的放鬆備案，需另確認入場時間與費用。</p>
+            <div class="map-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Shinsegae+Centum+City+Busan" target="_blank" rel="noreferrer">google map</a><a href="https://map.naver.com/p/search/신세계백화점%20센텀시티점%20부산" target="_blank" rel="noreferrer">naver map</a></div>
+          </div>
+          <div class="shopping-stop">
+            <h4>Spa Land Centum City</h4>
+            <p>位於新世界百貨內的汗蒸幕；若選擇入場，請預留時間並確認當日營業與入場規定。</p>
+            <div class="map-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Spa+Land+Centum+City+Busan" target="_blank" rel="noreferrer">google map</a><a href="https://map.naver.com/p/search/스파랜드%20센텀시티%20부산" target="_blank" rel="noreferrer">naver map</a></div>
+          </div>
+          <div class="shopping-stop">
+            <h4>Connect Hyundai</h4>
+            <p>同在 Centum City 一帶，可作為新世界百貨的替代逛街選項；人潮、折扣與庫存依當日狀況而異。</p>
+            <div class="map-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Connect+Hyundai+Busan" target="_blank" rel="noreferrer">google map</a><a href="https://map.naver.com/p/search/커넥트현대%20부산" target="_blank" rel="noreferrer">naver map</a></div>
+          </div>
+        </article>
+
+        <article class="plan-card shopping-card">
+          <h3>東釜山｜DAY 04 已排路線</h3>
+          <p>滑車後原行程就會前往這裡，建議預留半天；不必再特地跑金海 Outlet。</p>
+          <div class="shopping-stop">
+            <h4>Lotte Premium Outlets 東釜山店</h4>
+            <p>大型品牌 Outlet，可逛過季商品並詢問各店退稅資格；時間有限時先鎖定想逛的品牌。</p>
+            <div class="map-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Lotte+Premium+Outlets+Dongbusan+Busan" target="_blank" rel="noreferrer">google map</a><a href="https://map.naver.com/p/search/롯데프리미엄아울렛%20동부산점" target="_blank" rel="noreferrer">naver map</a></div>
+          </div>
+          <div class="shopping-stop">
+            <h4>LOTTE MART 東釜山店</h4>
+            <p>Outlet 旁可順路補買零食與日用品；是否順逛依當天體力與返程時間決定。</p>
+            <div class="map-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Lotte+Mart+Dongbusan+Busan" target="_blank" rel="noreferrer">google map</a><a href="https://map.naver.com/p/search/롯데마트%20동부산점" target="_blank" rel="noreferrer">naver map</a></div>
+          </div>
+        </article>
+
+        <article class="plan-card shopping-card">
+          <h3>西面・田浦｜DAY 03–06 住宿周邊</h3>
+          <p>入住西面後可就近安排；田浦咖啡街適合散步逛選物店，時間彈性比跨區採購更合適。</p>
+          <div class="shopping-stop">
+            <h4>田浦咖啡街・田浦洞</h4>
+            <p>咖啡廳與韓國本土選物小店聚集，適合悠閒散步。LUFT 選物店可留意針織、牛仔與折扣品項，店址及營業狀況先以地圖確認。</p>
+            <div class="map-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Jeonpo+Cafe+Street+Busan" target="_blank" rel="noreferrer">google map</a><a href="https://map.naver.com/p/search/전포카페거리%20부산" target="_blank" rel="noreferrer">naver map</a></div>
+            <p><strong>LUFT 選物店地圖：</strong></p>
+            <div class="map-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=LUFT+select+shop+Jeonpo+Busan" target="_blank" rel="noreferrer">google map</a><a href="https://map.naver.com/p/search/루프트%20편집샵%20전포" target="_blank" rel="noreferrer">naver map</a></div>
+          </div>
+          <div class="shopping-stop">
+            <h4>西面地下街</h4>
+            <p>靠近住宿區，適合平價挖寶；款式與布料品質落差較大，地下街多數店家不提供退換貨。</p>
+            <div class="map-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Seomyeon+Underground+Shopping+Center+Busan" target="_blank" rel="noreferrer">google map</a><a href="https://map.naver.com/p/search/서면지하도상가%20부산" target="_blank" rel="noreferrer">naver map</a></div>
+          </div>
+          <div class="shopping-stop">
+            <h4>TOPTEN10｜基本款</h4>
+            <p>韓國平價國民服飾品牌，可在西面就近搜尋門市；出發前確認地圖結果與門市營業資訊。</p>
+            <div class="map-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=TOPTEN10+Seomyeon+Busan" target="_blank" rel="noreferrer">google map</a><a href="https://map.naver.com/p/search/탑텐%20서면%20부산" target="_blank" rel="noreferrer">naver map</a></div>
+          </div>
+        </article>
+      </div>
+
+      <div class="plan-card shopping-notes">
+        <h3>結帳與採購提醒</h3>
+        <ol>
+          <li><strong>現場退稅：</strong>參與退稅的店家，單筆消費滿 ₩15,000 可詢問現場退稅；結帳時出示護照，實際門檻與辦理方式以店家當日規定為準。</li>
+          <li><strong>退換貨與試穿：</strong>地下街多數店家不退換貨，付款前檢查尺寸與瑕疵；私人選物店先詢問試穿及換貨規則；Outlet 各專櫃期限不同，保留收據。</li>
+          <li><strong>季末折扣：</strong>12 月底至 1 月初通常是冬季季末折扣期，可留意百貨與 Outlet 優惠；折扣、庫存與活動日期依店家公告為準。</li>
+        </ol>
+        <p>已排除需另外前往的金海 Outlet、釜山大學前與海理團路等點，保留與現有行程及住宿地區相近的選項。</p>
       </div>
     </section>
 
