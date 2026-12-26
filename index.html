@@ -292,6 +292,44 @@
     .info-card { max-width: 860px; }
     .info-card h3 { font-size: 22px; }
 
+    .checklist-intro { margin-bottom: 18px; }
+    .checklist-note { margin: 18px 0 0; color: var(--muted); font-size: 12px; }
+    .checklist-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+    .checklist-group h3 { display: flex; align-items: center; gap: 10px; }
+    .checklist-group h3::before { width: 9px; height: 9px; border-radius: 50%; background: var(--coral); content: ""; }
+    .checklist-items { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+    .checklist-items label { display: flex; align-items: start; gap: 10px; padding: 7px 0; font-size: 13px; cursor: pointer; }
+    .checklist-items input { flex: 0 0 auto; width: 17px; height: 17px; margin: 3px 0 0; accent-color: var(--teal); }
+    .checklist-items input:checked + span { color: var(--muted); text-decoration: line-through; }
+
+    .flight-card { max-width: 1060px; margin-bottom: 18px; padding: clamp(20px, 4vw, 36px); background: #f7faf7; }
+    .flight-header { position: relative; overflow: hidden; margin-bottom: 28px; padding: 25px 28px; border-radius: 14px; background: linear-gradient(120deg, #155f65, #258b87); color: white; }
+    .flight-header::after { position: absolute; right: 8%; top: -53px; width: 170px; height: 170px; border: 1px dashed rgba(255, 255, 255, .35); border-radius: 50%; content: ""; }
+    .flight-header .section-kicker { color: #b7e5d8; }
+    .flight-card .flight-header h3 { position: relative; z-index: 1; margin-bottom: 8px; font-size: clamp(22px, 3vw, 28px); }
+    .flight-note { position: relative; z-index: 1; max-width: 500px; margin: 0; color: #e4f2ee; font-size: 12px; }
+    .flight-header-icon { position: absolute; right: 11%; top: 20px; color: rgba(255, 255, 255, .3); font-size: 57px; line-height: 1; transform: rotate(-20deg); }
+    .flight-timeline { margin: 0 0 0 7px; padding: 0 0 0 27px; border-left: 2px dashed #b6d4ca; list-style: none; }
+    .flight-timeline li { position: relative; padding-bottom: 16px; }
+    .flight-timeline li:last-child { padding-bottom: 0; }
+    .flight-timeline li::before { position: absolute; top: 21px; left: -34px; width: 12px; height: 12px; border: 3px solid #f7faf7; border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 1px var(--teal); content: ""; }
+    .flight-timeline li.flight-return::before { background: #c65e49; box-shadow: 0 0 0 1px #c65e49; }
+    .flight-ticket { display: grid; grid-template-columns: minmax(0, 1fr) minmax(155px, .4fr); overflow: hidden; border: 1px solid #d5e8df; border-radius: 14px; background: white; box-shadow: 0 5px 16px rgba(34, 55, 55, .05); }
+    .flight-main { min-width: 0; padding: 16px 20px; }
+    .flight-date { display: inline-block; padding: 3px 9px; border-radius: 99px; background: #e6f4ee; color: #176e68; font-size: 11px; font-weight: 800; }
+    .flight-return .flight-date { background: #fff0e9; color: #a64c38; }
+    .flight-route { display: grid; grid-template-columns: minmax(0, 1fr) 48px minmax(0, 1fr); align-items: center; gap: 8px; margin-top: 12px; }
+    .flight-place:last-child { text-align: right; }
+    .flight-place strong { display: block; font-size: clamp(19px, 2.5vw, 24px); line-height: 1.15; }
+    .flight-place span { display: block; margin-top: 4px; color: #526a6b; font-size: 12px; font-weight: 700; }
+    .flight-path { color: #7aaca0; font-size: 20px; text-align: center; }
+    .flight-return .flight-path { color: #dc8c74; }
+    .flight-detail { display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 16px 20px; border-left: 1px dashed #cfe0d8; background: #f0f8f3; font-size: 12px; }
+    .flight-return .flight-detail { border-color: #efdbd1; background: #fff6f1; }
+    .flight-detail strong { color: #176e68; font-size: 14px; }
+    .flight-return .flight-detail strong { color: #a64c38; }
+    .flight-detail span { color: #526a6b; }
+
     .exchange-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, .85fr); gap: 18px; align-items: start; }
     .exchange-layout .plan-card + .plan-card { margin-top: 18px; }
     .exchange-map { position: sticky; top: 16px; }
@@ -697,6 +735,14 @@
       }
       .day-tab { min-height: 62px; border-radius: 12px; text-align: center; }
       .info-list { grid-template-columns: 1fr; }
+      .checklist-grid { grid-template-columns: 1fr; }
+      .flight-header { padding: 22px; }
+      .flight-header-icon { right: 8%; opacity: .6; }
+      .flight-timeline { padding-left: 20px; }
+      .flight-timeline li::before { left: -27px; }
+      .flight-ticket { grid-template-columns: 1fr; }
+      .flight-main { padding: 15px; }
+      .flight-detail { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding: 10px 15px; border-top: 1px dashed #cfe0d8; border-left: 0; }
       .food-grid { grid-template-columns: 1fr; }
       .shopping-grid { grid-template-columns: 1fr; }
       .exchange-layout { grid-template-columns: 1fr; }
@@ -780,7 +826,7 @@
     </section>
 
     <section class="view" id="view-checklist" role="tabpanel" aria-labelledby="main-tab-checklist" hidden>
-      <div class="plan-card info-card">
+      <div class="plan-card info-card checklist-intro">
         <p class="section-kicker">BEFORE YOU GO</p>
         <h3>Check List</h3>
         <div class="info-list">
@@ -789,6 +835,80 @@
           <div class="hotel-row"><div><strong>衣物與藥品</strong><span>冬季保暖、防滑鞋、常備藥、行動電源</span></div></div>
           <div class="hotel-row"><div><strong>電子用品</strong><span>手機、充電線、行動電源（隨身攜帶）、轉接頭</span></div></div>
         </div>
+        <p class="checklist-note">依個人需求勾選準備項目；勾選狀態不會儲存，重新整理可能清除。入境及行李規定請依官方與航空公司公告確認。</p>
+      </div>
+      <div class="checklist-grid">
+        <section class="plan-card checklist-group" aria-labelledby="checklist-travel">
+          <h3 id="checklist-travel">出行必備</h3>
+          <ul class="checklist-items">
+            <li><label><input type="checkbox"><span>護照</span></label></li>
+            <li><label><input type="checkbox"><span>電子入境申報（依官方規定）</span></label></li>
+            <li><label><input type="checkbox"><span>上網卡／eSIM、取卡針</span></label></li>
+            <li><label><input type="checkbox"><span>Visa 卡</span></label></li>
+          </ul>
+        </section>
+        <section class="plan-card checklist-group" aria-labelledby="checklist-apps">
+          <h3 id="checklist-apps">實用 APP</h3>
+          <ul class="checklist-items">
+            <li><label><input type="checkbox"><span>導航：Naver 地圖、KakaoMap、韓巢地圖</span></label></li>
+            <li><label><input type="checkbox"><span>交通：Uber、Kakao T、地鐵路線查詢</span></label></li>
+            <li><label><input type="checkbox"><span>逛街：新羅免稅店、樂天免稅店、新世界免稅店</span></label></li>
+            <li><label><input type="checkbox"><span>訂房：Booking、Agoda</span></label></li>
+            <li><label><input type="checkbox"><span>翻譯：Papago、Google 翻譯</span></label></li>
+          </ul>
+        </section>
+        <section class="plan-card checklist-group" aria-labelledby="checklist-electronics">
+          <h3 id="checklist-electronics">電子設備</h3>
+          <ul class="checklist-items">
+            <li><label><input type="checkbox"><span>手機行動電源（隨身攜帶）</span></label></li>
+            <li><label><input type="checkbox"><span>韓標轉換插頭</span></label></li>
+            <li><label><input type="checkbox"><span>數據線、快充插頭</span></label></li>
+            <li><label><input type="checkbox"><span>大疆 Pocket／運動相機</span></label></li>
+            <li><label><input type="checkbox"><span>手機自拍桿、三腳架</span></label></li>
+          </ul>
+        </section>
+        <section class="plan-card checklist-group" aria-labelledby="checklist-care">
+          <h3 id="checklist-care">日常洗護</h3>
+          <ul class="checklist-items">
+            <li><label><input type="checkbox"><span>牙刷牙膏、漱口水</span></label></li>
+            <li><label><input type="checkbox"><span>洗面乳、卸妝用品、護膚品</span></label></li>
+            <li><label><input type="checkbox"><span>潤唇膏、護手霜、身體乳</span></label></li>
+            <li><label><input type="checkbox"><span>保濕面霜</span></label></li>
+            <li><label><input type="checkbox"><span>壓縮毛巾、洗臉巾</span></label></li>
+            <li><label><input type="checkbox"><span>隱形眼鏡、護理液</span></label></li>
+          </ul>
+        </section>
+        <section class="plan-card checklist-group" aria-labelledby="checklist-extras">
+          <h3 id="checklist-extras">旅行小物</h3>
+          <ul class="checklist-items">
+            <li><label><input type="checkbox"><span>帽子、圍巾、耳罩</span></label></li>
+            <li><label><input type="checkbox"><span>墨鏡</span></label></li>
+            <li><label><input type="checkbox"><span>暖寶寶、暖貼</span></label></li>
+            <li><label><input type="checkbox"><span>便攜拖鞋</span></label></li>
+            <li><label><input type="checkbox"><span>睡衣</span></label></li>
+            <li><label><input type="checkbox"><span>抽繩垃圾袋、密封袋</span></label></li>
+            <li><label><input type="checkbox"><span>折疊雨傘</span></label></li>
+            <li><label><input type="checkbox"><span>便攜餐具、濕紙巾</span></label></li>
+            <li><label><input type="checkbox"><span>一次性貼身衣物、備用襪子</span></label></li>
+          </ul>
+        </section>
+        <section class="plan-card checklist-group" aria-labelledby="checklist-clothes">
+          <h3 id="checklist-clothes">穿搭・冬季</h3>
+          <ul class="checklist-items">
+            <li><label><input type="checkbox"><span>羽絨服 1–2 件</span></label></li>
+            <li><label><input type="checkbox"><span>毛呢大衣 1 件</span></label></li>
+            <li><label><input type="checkbox"><span>毛衣／針織衫 2–3 件</span></label></li>
+            <li><label><input type="checkbox"><span>加絨打底 2–3 件</span></label></li>
+            <li><label><input type="checkbox"><span>衛衣／厚上衣 1–2 件</span></label></li>
+            <li><label><input type="checkbox"><span>長褲（加絨優先）2 條</span></label></li>
+            <li><label><input type="checkbox"><span>半身裙（加厚）1–2 條</span></label></li>
+            <li><label><input type="checkbox"><span>圍巾 1 條</span></label></li>
+            <li><label><input type="checkbox"><span>手套 1 雙</span></label></li>
+            <li><label><input type="checkbox"><span>保暖襪 3–4 雙</span></label></li>
+            <li><label><input type="checkbox"><span>雪地靴／厚底運動鞋 1–2 雙</span></label></li>
+            <li><label><input type="checkbox"><span>內搭套裝（保暖內衣）1 套</span></label></li>
+          </ul>
+        </section>
       </div>
     </section>
 
@@ -817,6 +937,88 @@
     </section>
 
     <section class="view" id="view-transport" role="tabpanel" aria-labelledby="main-tab-transport" hidden>
+      <div class="plan-card info-card flight-card">
+        <div class="flight-header">
+          <p class="section-kicker">FLIGHT TIMELINE</p>
+          <h3>一起飛向釜山，再各自帶著回憶返程</h3>
+          <p class="flight-note">2027 年航班依起飛時間排序；起降時間皆為當地時間。航班資訊請以航空公司及訂票紀錄為準。</p>
+          <span class="flight-header-icon" aria-hidden="true">✈</span>
+        </div>
+        <ol class="flight-timeline">
+          <li>
+            <div class="flight-ticket">
+              <div class="flight-main">
+                <div class="flight-date">01 / 28（四）・去程</div>
+                <div class="flight-route"><div class="flight-place"><strong>15:00</strong><span>高雄</span></div><span class="flight-path" aria-hidden="true">✈</span><div class="flight-place"><strong>18:25</strong><span>釜山</span></div></div>
+              </div>
+              <div class="flight-detail"><strong>BX586</strong><span>沄㛓、沄㛓父母</span></div>
+            </div>
+          </li>
+          <li>
+            <div class="flight-ticket">
+              <div class="flight-main">
+                <div class="flight-date">01 / 29（五）・去程</div>
+                <div class="flight-route"><div class="flight-place"><strong>08:00</strong><span>台中</span></div><span class="flight-path" aria-hidden="true">✈</span><div class="flight-place"><strong>11:15</strong><span>釜山</span></div></div>
+              </div>
+              <div class="flight-detail"><strong>JX310</strong><span>維浩、家豪、阿曾</span></div>
+            </div>
+          </li>
+          <li>
+            <div class="flight-ticket">
+              <div class="flight-main">
+                <div class="flight-date">01 / 29（五）・去程</div>
+                <div class="flight-route"><div class="flight-place"><strong>08:25</strong><span>台北（一航）</span></div><span class="flight-path" aria-hidden="true">✈</span><div class="flight-place"><strong>11:30</strong><span>釜山</span></div></div>
+              </div>
+              <div class="flight-detail"><strong>JX900</strong><span>莉雯</span></div>
+            </div>
+          </li>
+          <li>
+            <div class="flight-ticket">
+              <div class="flight-main">
+                <div class="flight-date">01 / 29（五）・去程</div>
+                <div class="flight-route"><div class="flight-place"><strong>17:05</strong><span>高雄</span></div><span class="flight-path" aria-hidden="true">✈</span><div class="flight-place"><strong>20:35</strong><span>釜山</span></div></div>
+              </div>
+              <div class="flight-detail"><strong>航班編號待確認</strong><span>婉瑄</span></div>
+            </div>
+          </li>
+          <li class="flight-return">
+            <div class="flight-ticket">
+              <div class="flight-main">
+                <div class="flight-date">02 / 01（一）・回程</div>
+                <div class="flight-route"><div class="flight-place"><strong>14:05</strong><span>釜山</span></div><span class="flight-path" aria-hidden="true">✈</span><div class="flight-place"><strong>16:05</strong><span>高雄</span></div></div>
+              </div>
+              <div class="flight-detail"><strong>航班編號待確認</strong><span>婉瑄</span></div>
+            </div>
+          </li>
+          <li class="flight-return">
+            <div class="flight-ticket">
+              <div class="flight-main">
+                <div class="flight-date">02 / 03（三）・回程</div>
+                <div class="flight-route"><div class="flight-place"><strong>12:00</strong><span>釜山</span></div><span class="flight-path" aria-hidden="true">✈</span><div class="flight-place"><strong>14:00</strong><span>高雄</span></div></div>
+              </div>
+              <div class="flight-detail"><strong>BX585</strong><span>沄㛓、沄㛓父母</span></div>
+            </div>
+          </li>
+          <li class="flight-return">
+            <div class="flight-ticket">
+              <div class="flight-main">
+                <div class="flight-date">02 / 03（三）・回程</div>
+                <div class="flight-route"><div class="flight-place"><strong>12:15</strong><span>釜山</span></div><span class="flight-path" aria-hidden="true">✈</span><div class="flight-place"><strong>14:00</strong><span>台中</span></div></div>
+              </div>
+              <div class="flight-detail"><strong>JX311</strong><span>維浩、家豪、阿曾</span></div>
+            </div>
+          </li>
+          <li class="flight-return">
+            <div class="flight-ticket">
+              <div class="flight-main">
+                <div class="flight-date">02 / 03（三）・回程</div>
+                <div class="flight-route"><div class="flight-place"><strong>12:30</strong><span>釜山</span></div><span class="flight-path" aria-hidden="true">✈</span><div class="flight-place"><strong>14:15</strong><span>台北（一航）</span></div></div>
+              </div>
+              <div class="flight-detail"><strong>JX901</strong><span>莉雯</span></div>
+            </div>
+          </li>
+        </ol>
+      </div>
       <div class="plan-card info-card">
         <p class="section-kicker">GETTING AROUND</p>
         <h3>交通工具</h3>
@@ -1350,9 +1552,9 @@
         items: []
       },
       {
-        title: "慢早餐・帶著回憶返程", theme: "2027 年 2 月 3 日（三）｜最後一天不塞景點，留時間吃早餐、整理行李與前往機場。",
+        title: "早餐・帶著回憶返程", theme: "2027 年 2 月 3 日（三）｜最後一天不塞景點，依航班時間安排早餐、整理行李與前往機場。",
         label: "DAY 06 · SEE YOU AGAIN", art: "把海風<br>帶回家", en: "UNTIL NEXT TIME", tip: "預留前往機場與辦理登機時間；購物退稅、行李規定依航空公司公告為準。",
-        items: [["早上", "西面早午餐", "睡飽再出門，在住宿附近吃早餐、補買伴手禮。"], ["中午", "取行李・前往機場", "依航班時間搭地鐵或預約接駁，預留交通緩衝。"], ["返程", "金海機場・回家", "確認航廈與報到時間，結束釜山 6 天 5 夜小旅行。"]]
+        items: [["早上", "西面早餐", "依航班時間在住宿附近吃早餐；時間允許再補買伴手禮。"], ["出發前", "取行李・前往機場", "依航班時間搭地鐵或預約接駁，預留交通緩衝與辦理登機時間。"], ["返程", "金海機場・回家", "確認航廈與報到時間，結束釜山 6 天 5 夜小旅行。"]]
       }
     ];
 
