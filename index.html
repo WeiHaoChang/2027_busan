@@ -291,6 +291,28 @@
     .info-list .hotel-row:first-child { border-top: 0; }
     .info-card { max-width: 860px; }
     .info-card h3 { font-size: 22px; }
+    .entry-guide { max-width: 860px; }
+    .entry-guide h4 { margin: 20px 0 8px; color: var(--teal); font-size: 14px; }
+    .entry-guide p { margin: 6px 0; color: #47625f; font-size: 12px; line-height: 1.7; }
+    .entry-guide ul { margin: 8px 0 0; padding-left: 20px; color: #47625f; font-size: 12px; line-height: 1.8; }
+    .entry-guide .tip { margin-top: 16px; }
+    .entry-guide a { color: var(--teal); font-weight: 700; overflow-wrap: anywhere; }
+    .tax-guide { max-width: 860px; }
+    .tax-guide h4 { margin: 20px 0 8px; color: var(--teal); font-size: 14px; }
+    .tax-guide p { margin: 6px 0; color: #47625f; font-size: 12px; line-height: 1.7; }
+    .tax-guide ol, .tax-guide ul { margin: 8px 0 0; padding-left: 20px; color: #47625f; font-size: 12px; line-height: 1.8; }
+    .tax-methods { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 12px 0; }
+    .tax-method { padding: 14px; border: 1px solid var(--line); border-radius: 10px; background: #faf9f5; }
+    .tax-method strong { display: block; margin-bottom: 6px; color: var(--ink); }
+    .tax-method ul { margin: 0; }
+    .tax-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 12px; color: #47625f; }
+    .tax-table th, .tax-table td { padding: 9px 8px; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
+    .tax-table th { background: #f2f6f2; color: var(--teal); }
+    .transport-subtabs { display: flex; gap: 8px; margin-bottom: 18px; }
+    .transport-subtab { min-height: 42px; padding: 0 18px; border: 1px solid var(--line); border-radius: 99px; background: var(--white); color: var(--muted); font-size: 13px; font-weight: 800; cursor: pointer; }
+    .transport-subtab:hover { border-color: var(--teal); color: var(--teal); }
+    .transport-subtab[aria-selected="true"] { border-color: var(--ink); background: var(--ink); color: white; }
+    .transport-panel[hidden] { display: none; }
 
     .checklist-intro { margin-bottom: 18px; }
     .checklist-note { margin: 18px 0 0; color: var(--muted); font-size: 12px; }
@@ -629,6 +651,15 @@
     .transport ol { margin: 8px 0; padding-left: 20px; }
     .transport li + li { margin-top: 5px; }
     .transport a { color: var(--teal); }
+    .metro-guide { display: grid; grid-template-columns: 1fr; gap: 18px; align-items: start; }
+    .info-card.metro-card { max-width: 1280px; }
+    .metro-guide figure { margin: 0; }
+    .metro-guide img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; background: white; }
+    .metro-guide figcaption { margin-top: 6px; color: var(--muted); font-size: 10px; }
+    .metro-guide h4 { margin: 0 0 8px; color: var(--teal); font-size: 14px; }
+    .metro-guide p { margin: 6px 0; font-size: 12px; }
+    .metro-guide ol { margin: 8px 0 0; padding-left: 20px; font-size: 12px; line-height: 1.7; }
+    .metro-guide strong { color: var(--ink); }
 
     .photo-gallery { margin: 0 0 16px; }
     .photo-gallery h4 { margin: 0 0 4px; font-size: 14px; }
@@ -735,6 +766,8 @@
       }
       .day-tab { min-height: 62px; border-radius: 12px; text-align: center; }
       .info-list { grid-template-columns: 1fr; }
+      .tax-methods { grid-template-columns: 1fr; }
+      .metro-guide { grid-template-columns: 1fr; }
       .checklist-grid { grid-template-columns: 1fr; }
       .flight-header { padding: 22px; }
       .flight-header-icon { right: 8%; opacity: .6; }
@@ -913,30 +946,103 @@
     </section>
 
     <section class="view" id="view-entry" role="tabpanel" aria-labelledby="main-tab-entry" hidden>
-      <div class="plan-card info-card">
+      <div class="plan-card info-card entry-guide">
         <p class="section-kicker">KOREA ENTRY</p>
-        <h3>入境須知</h3>
-        <div class="info-list">
-          <div class="hotel-row"><div><strong>電子入境卡</strong><span>出發前依韓國官方規定提交</span></div></div>
-          <div class="hotel-row"><div><strong>證件有效期</strong><span>確認護照效期與入境期限</span></div></div>
-          <div class="hotel-row"><div><strong>入境申報物品</strong><span>出發前查詢現金、菸酒與禁止攜帶品規定</span></div></div>
-        </div>
+        <h3>電子入境申報 e-Arrival Card</h3>
+        <p>抵達韓國前 3 天內填寫。</p>
+        <h4>需要準備</h4>
+        <ul>
+          <li>護照資料</li>
+          <li>航班資訊</li>
+          <li>抵達日期</li>
+          <li>韓國住宿地址</li>
+          <li>聯絡資訊</li>
+          <li>入境目的</li>
+        </ul>
+        <h4>特別注意</h4>
+        <div class="tip"><strong>免費申報</strong>　不需要付費。</div>
+        <div class="tip"><strong>不用列印</strong>　提交後不需要列印；建議把申報完成的確認資訊截圖保存。</div>
+        <div class="tip"><strong>申報效期</strong>　提交後超過 72 小時尚未入境，申報會失效，需要重新填寫。</div>
+        <h4>韓國官方網站</h4>
+        <p><a href="https://www.e-arrivalcard.go.kr/err/503_eac.html" target="_blank" rel="noreferrer">韓國官方 e-Arrival Card 電子入境申報 ↗</a></p>
       </div>
     </section>
 
     <section class="view" id="view-tax" role="tabpanel" aria-labelledby="main-tab-tax" hidden>
-      <div class="plan-card info-card">
+      <div class="plan-card info-card tax-guide">
         <p class="section-kicker">SHOPPING SMART</p>
         <h3>退稅須知</h3>
-        <div class="info-list">
-          <div class="hotel-row"><div><strong>機場退稅</strong><span>確認購物門店是否參與退稅並保留收據</span></div></div>
-          <div class="hotel-row"><div><strong>高價商品</strong><span>部分商品出境時可能需要查驗</span></div></div>
-          <div class="hotel-row"><div><strong>申請方式</strong><span>依門市提供的現場退稅或自助退稅程序辦理</span></div></div>
+        <p>韓國退稅在南浦洞、西面、樂天百貨或 Olive Young 等處購買化妝品、衣服、鞋子或保養品時很值得確認。</p>
+        <div class="tip"><strong>最重要的一句話</strong>　結帳時出示護照，確認拿到 Tax Refund 退稅憑證，離境前完成退稅程序。</div>
+        <p>以下整理 2026 年 12 月的韓國退稅制度；實際門店資格、限額及手續費仍應以結帳與官方公告為準。</p>
+
+        <h4>一、兩種退稅方式</h4>
+        <div class="tax-methods">
+          <div class="tax-method">
+            <strong>1. Immediate Tax Refund｜現場直接退稅（最推薦）</strong>
+            <ul>
+              <li>結帳時出示護照，店家直接扣除可退稅金額。</li>
+              <li>不用到機場排隊領取這筆退稅。</li>
+              <li>單筆消費滿 ₩15,000。</li>
+              <li>單筆未滿 ₩1,000,000。</li>
+              <li>全程累計消費不超過 ₩5,000,000。</li>
+            </ul>
+          </div>
+          <div class="tax-method">
+            <strong>2. General Tax Refund｜一般退稅</strong>
+            <ul>
+              <li>先支付含稅價格，再取得退稅憑證。</li>
+              <li>可到市區退稅櫃檯或機場辦理。</li>
+              <li>單筆消費滿 ₩15,000。</li>
+              <li>市區櫃檯收據單筆上限 ₩6,000,000。</li>
+              <li>機場可處理符合資格的退稅憑證。</li>
+            </ul>
+          </div>
         </div>
+
+        <h4>二、購物結帳時注意</h4>
+        <ol>
+          <li>結帳前先問有沒有 Tax Refund，不是每間店都能退稅。</li>
+          <li>結帳時出示護照；有些店可直接辦理現場退稅。</li>
+          <li>無法現場退稅時，記得索取 Tax Refund Voucher（退稅憑證）。</li>
+          <li>檢查憑證上的護照資料是否正確。</li>
+          <li>保留退稅憑證，不要只留下普通購物收據。</li>
+        </ol>
+        <p><strong>特別提醒：</strong>一般退稅不是拿普通發票就能辦理，必須有店家開立的退稅憑證。</p>
+
+        <h4>三、退稅金額</h4>
+        <p>韓國商品 VAT 通常為 10%，但不代表能拿回完整的 10%。實際退款通常約為消費金額的 5%～8%，會依商品金額、退稅業者及手續費而不同。</p>
+
+        <h4>四、釜山金海機場退稅流程</h4>
+        <ol>
+          <li>抵達機場後先確認航空公司櫃檯位置。</li>
+          <li>準備護照、登機資料、購物商品及退稅憑證。</li>
+          <li>確認是否需要海關查驗；如需查驗，帶商品與憑證前往海關櫃檯。商品要托運時，先不要托運，完成查驗後再辦理托運。</li>
+          <li>前往 Tax Refund 機台或櫃檯，掃描護照及退稅憑證，依指示辦理。</li>
+          <li>依機台及退稅業者提供的方式，選擇現金或信用卡退款。</li>
+        </ol>
+        <p>金海機場的櫃檯及機台位置、服務時間可能變動，抵達後看 Tax Refund 指標或詢問機場人員，不要直接套用仁川機場的櫃檯位置。</p>
+
+        <h4>五、購物退稅地雷</h4>
+        <table class="tax-table">
+          <thead><tr><th>注意事項</th><th>原因</th></tr></thead>
+          <tbody>
+            <tr><td>商品不要拆封使用</td><td>商品原則上須保持未使用、未拆封。</td></tr>
+            <tr><td>不要丟失退稅憑證</td><td>沒有憑證可能無法辦理。</td></tr>
+            <tr><td>不要忘記出示護照</td><td>店家需要核對旅客資格。</td></tr>
+            <tr><td>不要把退稅商品先托運</td><td>需要查驗時必須能拿出商品。</td></tr>
+            <tr><td>不要把免稅店購物再當成退稅</td><td>Duty Free 本身已免除相關稅款，不可重複退稅。</td></tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
     <section class="view" id="view-transport" role="tabpanel" aria-labelledby="main-tab-transport" hidden>
+      <div class="transport-subtabs" role="tablist" aria-label="交通資訊">
+        <button class="transport-subtab" type="button" role="tab" id="transport-tab-flight" aria-selected="true" aria-controls="transport-panel-flight" data-transport-panel="flight">飛機</button>
+        <button class="transport-subtab" type="button" role="tab" id="transport-tab-metro" aria-selected="false" aria-controls="transport-panel-metro" tabindex="-1" data-transport-panel="metro">地鐵</button>
+      </div>
+      <section class="transport-panel" id="transport-panel-flight" role="tabpanel" aria-labelledby="transport-tab-flight">
       <div class="plan-card info-card flight-card">
         <div class="flight-header">
           <p class="section-kicker">FLIGHT TIMELINE</p>
@@ -1019,15 +1125,44 @@
           </li>
         </ol>
       </div>
-      <div class="plan-card info-card">
+      </section>
+      <section class="transport-panel" id="transport-panel-metro" role="tabpanel" aria-labelledby="transport-tab-metro" hidden>
+      <div class="plan-card info-card metro-card">
         <p class="section-kicker">GETTING AROUND</p>
         <h3>交通工具</h3>
-        <div class="info-list">
-          <div class="hotel-row"><div><strong>地鐵與輕軌</strong><span>城市移動主要方式，可準備交通卡</span></div></div>
-          <div class="hotel-row"><div><strong>公車與計程車</strong><span>機張或山區景點可搭配使用</span></div></div>
-          <div class="hotel-row"><div><strong>KTX</strong><span>若前往慶州，可查詢釜山站至慶州站班次</span></div></div>
-        </div>
+        <section class="transport" aria-labelledby="metro-title">
+          <h4 id="metro-title">地鐵與輕軌</h4>
+          <div class="metro-guide">
+            <figure>
+              <img src="images/busan-metro-map-01.png" alt="釜山地鐵與輕軌路線圖" loading="lazy" decoding="async">
+              <figcaption>釜山地鐵圖（搭乘前可先放大確認路線與轉乘站）</figcaption>
+            </figure>
+            <div>
+              <p><strong>交通卡建議：</strong>直接買 T-money，不需要特地購買釜山限定交通卡。</p>
+              <h4>使用方式</h4>
+              <ol>
+                <li>進站：感應閘門讀卡區。</li>
+                <li>出站：再感應一次。</li>
+                <li>轉乘：依照指標前往下一條路線。</li>
+                <li>餘額不足：可在便利商店或地鐵站加值。</li>
+              </ol>
+              <p><strong>注意：</strong>韓國交通卡通常需要韓元現金加值，不要預期可以直接用信用卡替 T-money 加值。</p>
+              <h4>出站搭電梯</h4>
+              <p>建議每次搭地鐵前依序確認：</p>
+              <ol>
+                <li>開啟 Naver Map。</li>
+                <li>搜尋目的地地鐵站，例如 Jungang Station。</li>
+                <li>放大車站周圍地圖。</li>
+                <li>查看電梯圖示（通常是電梯圖案）。</li>
+                <li>確認電梯對應的出口編號。</li>
+                <li>到站後跟著站內的 Elevator 指標走。</li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
       </div>
+      </section>
     </section>
 
     <section class="view" id="view-exchange" role="tabpanel" aria-labelledby="main-tab-exchange" hidden>
@@ -1612,6 +1747,27 @@
         const next = (index + (event.key === "ArrowRight" ? 1 : -1) + mainTabs.length) % mainTabs.length;
         mainTabs[next].focus();
         mainTabs[next].click();
+      });
+    });
+
+    const transportTabs = Array.from(document.querySelectorAll(".transport-subtab"));
+    transportTabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => {
+        transportTabs.forEach((item) => {
+          const selected = item === tab;
+          item.setAttribute("aria-selected", String(selected));
+          item.tabIndex = selected ? 0 : -1;
+        });
+        document.querySelectorAll(".transport-panel").forEach((panel) => {
+          panel.hidden = panel.id !== `transport-panel-${tab.dataset.transportPanel}`;
+        });
+      });
+      tab.addEventListener("keydown", (event) => {
+        if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+        event.preventDefault();
+        const next = (index + (event.key === "ArrowRight" ? 1 : -1) + transportTabs.length) % transportTabs.length;
+        transportTabs[next].focus();
+        transportTabs[next].click();
       });
     });
 
